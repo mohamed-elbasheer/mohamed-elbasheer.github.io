@@ -348,11 +348,15 @@
     if (e.key === "ArrowRight") showCert(current + 1);
   });
 
-  let resizeTimer;
+  // Re-layout only when the width changes (phones fire resize while scrolling).
+  let resizeTimer, lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      renderCards();
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        renderCards();
+      }
       if (viewer.classList.contains("open")) showCert(current);
     }, 150);
   });
