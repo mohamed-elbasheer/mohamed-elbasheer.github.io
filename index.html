@@ -1,279 +1,693 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohamed Elbasheer | Cybersecurity Engineer</title>
-<meta name="description" content="Mohamed Elbasheer, Cybersecurity Engineer: Microsoft Entra ID, Azure and Microsoft 365 security, IAM and GRC. CISSP, PMP. Based in Saudi Arabia.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<title>Mohamed Elbasheer | Cybersecurity, Identity &amp; Cloud Security</title>
+<meta name="description" content="Mohamed Elbasheer, Cybersecurity &amp; Identity Security Professional in Al Khobar, Saudi Arabia. Microsoft Entra ID, Azure and Microsoft 365 security, GRC. CISSP, PMP, Security+. 11+ years experience.">
+<meta name="author" content="Mohamed Elbasheer">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="canonical" href="https://mohamed-elbasheer.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mohamed Elbasheer | Cybersecurity &amp; Identity Security Professional">
+<meta property="og:description" content="Identity security, cloud security and GRC. CISSP · PMP · Security+ · 11+ years experience. Al Khobar, Saudi Arabia.">
+<meta property="og:url" content="https://mohamed-elbasheer.github.io/">
+<meta property="og:image" content="https://mohamed-elbasheer.github.io/assets/0%20moh%20elbasheer%20pro%20pict%20.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0f1c'/><path d='M32 10l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V17z' fill='none' stroke='%236ea8ff' stroke-width='4' stroke-linejoin='round'/><text x='32' y='40' font-family='Arial' font-weight='700' font-size='16' fill='%23e8edf7' text-anchor='middle'>ME</text></svg>">
+<script>
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
 <style>
   :root {
-    --bg: #0b1220;
-    --surface: #111a2e;
+    --maxw: 1160px;
+    --radius: 12px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  [data-theme="dark"] {
+    --bg: #0a0f1c;
+    --bg-2: #0d1424;
+    --surface: #111a2c;
     --surface-2: #16213a;
-    --border: #1f2a44;
-    --text: #e6edf6;
-    --muted: #94a3b8;
-    --accent: #2dd4bf;
+    --border: rgba(148,163,184,.14);
+    --border-strong: rgba(148,163,184,.26);
+    --text: #e8edf7;
+    --muted: #97a3b8;
+    --faint: #66738b;
+    --accent: #6ea8ff;
+    --accent-2: #8b9cff;
+    --accent-soft: rgba(110,168,255,.12);
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 40px -24px rgba(0,0,0,.6);
+    --overlay: rgba(4,7,14,.86);
+    --nav: rgba(10,15,28,.78);
   }
+  [data-theme="light"] {
+    --bg: #f7f8fb;
+    --bg-2: #eef1f6;
+    --surface: #ffffff;
+    --surface-2: #f1f4f9;
+    --border: rgba(15,23,42,.09);
+    --border-strong: rgba(15,23,42,.18);
+    --text: #0f172a;
+    --muted: #4b5568;
+    --faint: #7a8597;
+    --accent: #2563eb;
+    --accent-2: #4f46e5;
+    --accent-soft: rgba(37,99,235,.08);
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 18px 36px -24px rgba(15,23,42,.25);
+    --overlay: rgba(10,15,28,.82);
+    --nav: rgba(247,248,251,.82);
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    transition: background-color .3s var(--ease), color .3s var(--ease);
   }
+  body.lock { overflow: hidden; }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  img { max-width: 100%; display: block; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+  .skip:focus { left: 12px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  nav .brand { font-weight: 700; color: var(--text); letter-spacing: .5px; }
-  nav ul { display: flex; gap: 22px; list-style: none; font-size: 15px; }
-  nav ul a { color: var(--muted); }
-  nav ul a:hover { color: var(--text); text-decoration: none; }
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 40; background: var(--nav); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--border); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 650; letter-spacing: -.01em; }
+  .brand:hover { text-decoration: none; }
+  .brand .mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: 14.5px; padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--accent-soft); text-decoration: none; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--accent-soft); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .menu-btn { display: none; }
+  [data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
 
-  header { padding: 96px 0 80px; }
-  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; }
-  h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.1; margin: 14px 0 20px; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 680px; }
-  .meta { margin-top: 18px; color: var(--muted); font-size: 15px; }
-  .buttons { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: transform .15s, opacity .15s; }
-  .btn.primary { background: var(--accent); color: #052e2b; }
-  .btn.ghost { border: 1px solid var(--border); color: var(--text); }
-  .btn:hover { text-decoration: none; opacity: .9; transform: translateY(-1px); }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14.5px; border: 1px solid transparent; cursor: pointer; transition: transform .2s var(--ease), background .2s, border-color .2s, color .2s, box-shadow .2s; white-space: nowrap; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 24px -12px var(--accent); }
+  [data-theme="dark"] .btn-primary { color: #06101f; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); }
+  .btn-ghost { border-color: var(--border-strong); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 9px; }
 
-  section { padding: 64px 0; border-top: 1px solid var(--border); }
-  h2 { font-size: 28px; margin-bottom: 24px; }
-  h2 span { color: var(--accent); }
-  h3.sub { font-size: 18px; margin: 40px 0 6px; }
-  p.note { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
-  p + p { margin-top: 14px; }
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 88px; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto -10%; height: 560px; pointer-events: none;
+    background: radial-gradient(600px 300px at 75% 30%, var(--accent-soft), transparent 70%), radial-gradient(500px 260px at 15% 10%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 70%); }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; margin: 18px 0 14px; }
+  .hero h2 { font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; color: var(--text); letter-spacing: -.01em; opacity: .92; }
+  .hero .lead { color: var(--muted); font-size: 17.5px; max-width: 590px; margin-top: 18px; }
+  .creds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .cred { font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); }
+  .cred.exp { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-soft); }
+  .loc { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 14.5px; margin-top: 16px; }
+  .loc svg { width: 16px; height: 16px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .social { display: flex; gap: 18px; margin-top: 24px; flex-wrap: wrap; }
+  .social a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .social a:hover { color: var(--text); text-decoration: none; }
+  .social svg { width: 17px; height: 17px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-  .card h3 { font-size: 17px; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 15px; }
+  .portrait { position: relative; justify-self: end; width: 100%; max-width: 420px; }
+  .portrait::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border-radius: 22px; border: 1px solid var(--border-strong); background: linear-gradient(160deg, var(--accent-soft), transparent 60%); }
+  .portrait .photo { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); background: var(--surface-2); }
+  .portrait .photo img { position: absolute; width: 195.2%; max-width: none; height: auto; left: -68.2%; top: -27.3%; }
+  .portrait .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(10,15,28,.35)); pointer-events: none; }
+  .portrait .tag { position: absolute; left: -26px; bottom: 34px; z-index: 2; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; }
+  .portrait .tag .k { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .portrait .tag .l { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
 
-  ul.work { list-style: none; display: grid; gap: 14px; }
-  ul.work li { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 20px; color: var(--muted); }
-  ul.work li strong { color: var(--text); }
+  /* Sections */
+  section.block { padding: 96px 0; border-top: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+  .sec-head .kicker { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .sec-head h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin-top: 10px; }
+  .sec-head p { color: var(--muted); max-width: 520px; font-size: 16px; }
 
-  /* Certificate cards */
-  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-  .cert-grid.small { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-  .cert {
-    display: flex; flex-direction: column; text-align: left; width: 100%;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    overflow: hidden; cursor: pointer; color: var(--text); font: inherit;
-    transition: transform .18s, border-color .18s, box-shadow .18s;
-  }
-  .cert:hover, .cert:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 28px rgba(0,0,0,.35); outline: none; }
-  .cert .frame { aspect-ratio: 4 / 3; background: var(--surface-2); display: flex; align-items: center; justify-content: center; padding: 12px; }
-  .cert .info { padding: 14px 16px 16px; }
-  .cert .name { font-weight: 700; font-size: 16px; line-height: 1.3; }
-  .cert .issuer { color: var(--muted); font-size: 14px; margin-top: 4px; }
-  .cert .view { color: var(--accent); font-size: 13px; font-weight: 600; margin-top: 8px; }
-  .cert-grid.small .name { font-size: 15px; }
+  /* About */
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+  .about .story p { color: var(--muted); font-size: 17px; }
+  .about .story p + p { margin-top: 16px; }
+  .about .story strong { color: var(--text); font-weight: 600; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .fact { background: var(--surface); padding: 22px; }
+  .fact .k { font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+  .fact .l { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .fact.wide { grid-column: 1 / -1; }
+  .fact .chips-inline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 
-  /* Crops a captured image down to just the certificate */
-  .crop { position: relative; overflow: hidden; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  /* Expertise */
+  .exp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); transition: border-color .25s, transform .25s var(--ease); }
+  .panel:hover { border-color: var(--border-strong); }
+  .panel .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+  .panel .ico svg { width: 20px; height: 20px; }
+  .panel h3 { font-size: 19px; letter-spacing: -.015em; margin: 18px 0 6px; }
+  .panel > p { color: var(--muted); font-size: 15px; }
+  .panel ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .panel li { font-size: 13.5px; padding: 6px 11px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+
+  /* Experience timeline */
+  .timeline { position: relative; display: grid; gap: 16px; }
+  .timeline::before { content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--accent), var(--border) 40%); }
+  .job { position: relative; padding-left: 44px; }
+  .job::before { content: ""; position: absolute; left: 5px; top: 26px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .job.past::before { border-color: var(--faint); }
+  .job details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color .25s; }
+  .job details[open] { border-color: var(--border-strong); }
+  .job summary { list-style: none; cursor: pointer; padding: 22px 24px; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: start; }
+  .job summary::-webkit-details-marker { display: none; }
+  .job .role { font-size: 18px; font-weight: 650; letter-spacing: -.015em; }
+  .job .org { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .job .when { color: var(--muted); font-size: 13.5px; text-align: right; white-space: nowrap; }
+  .job .when .now { color: var(--accent); font-weight: 600; }
+  .job .chev { width: 18px; height: 18px; color: var(--faint); transition: transform .25s var(--ease); margin-left: auto; margin-top: 6px; }
+  .job details[open] .chev { transform: rotate(180deg); }
+  .job .body { padding: 0 24px 24px; display: grid; gap: 16px; }
+  .job .body h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-weight: 600; margin-bottom: 6px; }
+  .job .body ul { padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+  .job .body ul li::marker { color: var(--accent); }
+  .tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .earlier { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .earlier div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .earlier b { display: block; font-size: 14.5px; }
+  .earlier span { color: var(--muted); font-size: 13.5px; }
+  .note { color: var(--faint); font-size: 13.5px; margin-top: 14px; }
+
+  /* Projects */
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .proj { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+  .proj .num { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .06em; }
+  .proj h3 { font-size: 19px; letter-spacing: -.015em; line-height: 1.25; }
+  .proj dl { display: grid; gap: 12px; }
+  .proj dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-weight: 600; }
+  .proj dd { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .proj .tech { margin-top: auto; padding-top: 6px; }
+
+  /* Certifications */
+  .cert-summary { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .stat b { color: var(--text); font-size: 16px; margin-right: 4px; }
+  .group-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 56px 0 20px; flex-wrap: wrap; }
+  .group-title h3 { font-size: 22px; letter-spacing: -.02em; }
+  .group-title p { color: var(--muted); font-size: 14.5px; }
+  .group-title:first-of-type { margin-top: 8px; }
+
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .fcard { display: grid; grid-template-columns: 1fr 1.1fr; align-items: stretch; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; box-shadow: var(--shadow); transition: border-color .25s, transform .25s var(--ease); padding: 0; }
+  .fcard:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-2px); }
+  .fcard .info { padding: 26px; display: flex; flex-direction: column; gap: 6px; }
+  .fcard .badge-line { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .fcard .t { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin-top: 6px; }
+  .fcard .full { color: var(--text); font-size: 15px; opacity: .9; }
+  .fcard .meta { color: var(--muted); font-size: 14px; margin-top: auto; padding-top: 14px; }
+  .fcard .thumb { background: var(--surface-2); display: grid; place-items: center; padding: 18px; border-left: 1px solid var(--border); }
+
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .ccard { display: flex; flex-direction: column; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; padding: 0; transition: border-color .2s, transform .25s var(--ease), box-shadow .25s; }
+  .ccard:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .ccard .frame { aspect-ratio: 4 / 3; background: var(--surface-2); display: grid; place-items: center; padding: 12px; border-bottom: 1px solid var(--border); }
+  .ccard .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .ccard .name { font-weight: 600; font-size: 15px; line-height: 1.35; letter-spacing: -.005em; }
+  .ccard .issuer { color: var(--muted); font-size: 13.5px; }
+  .ccard .act { margin-top: auto; padding-top: 8px; color: var(--accent); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .ccard.textonly { cursor: default; }
+  .ccard.textonly:hover { transform: none; box-shadow: none; border-color: var(--border); }
+  .ccard.textonly .frame { color: var(--faint); font-size: 13px; text-align: center; }
+  .ccard.textonly .frame .big { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -.02em; }
+  .verify-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+  .verify-tag svg { width: 13px; height: 13px; color: var(--accent); }
+
+  .crop { position: relative; overflow: hidden; border-radius: 4px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); background: #fff; }
   .crop img { position: absolute; display: block; max-width: none; }
 
-  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  .badge { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-size: 15px; }
-
-  /* Viewer */
-  .viewer { position: fixed; inset: 0; z-index: 50; background: rgba(5,9,18,.92); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
-  .viewer.open { display: flex; }
-  .viewer .stage { display: flex; align-items: center; justify-content: center; }
-  .viewer .caption { margin-top: 16px; text-align: center; }
-  .viewer .caption .name { font-weight: 700; font-size: 18px; }
-  .viewer .caption .issuer { color: var(--muted); font-size: 15px; }
-  .viewer .caption a { display: inline-block; margin-top: 8px; font-weight: 600; }
-  .viewer button.ctrl {
-    position: absolute; background: var(--surface); color: var(--text); border: 1px solid var(--border);
-    width: 44px; height: 44px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer;
-  }
-  .viewer button.ctrl:hover { border-color: var(--accent); color: var(--accent); }
-  .viewer .close { top: 18px; right: 18px; }
-  .viewer .prev { left: 18px; top: 50%; transform: translateY(-50%); }
-  .viewer .next { right: 18px; top: 50%; transform: translateY(-50%); }
-
-  /* Course filters */
-  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 18px; }
-  .toolbar input[type=search] {
-    flex: 1 1 260px; max-width: 360px; padding: 10px 14px; border-radius: 8px;
-    background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 15px;
-  }
-  .toolbar input[type=search]:focus { outline: none; border-color: var(--accent); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px;
-    padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer;
-  }
+  /* Courses dashboard */
+  .dash { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+  .filters { display: grid; grid-template-columns: 1fr 220px; gap: 12px; }
+  .field { position: relative; }
+  .field svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--faint); pointer-events: none; }
+  .filters input, .filters select { width: 100%; height: 44px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text); font: inherit; font-size: 15px; padding: 0 14px; }
+  .filters input { padding-left: 40px; }
+  .filters input:focus, .filters select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { border: 1px solid var(--border-strong); background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 13px; font-size: 13.5px; cursor: pointer; transition: all .2s; }
   .chip:hover { color: var(--text); border-color: var(--accent); }
-  .chip.on { background: var(--accent); color: #052e2b; border-color: var(--accent); font-weight: 600; }
-  .count { color: var(--muted); font-size: 14px; margin-left: auto; }
-  .more { text-align: center; margin-top: 22px; }
-  .more .btn { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  [data-theme="dark"] .chip.on { color: #06101f; }
+  .chip .n { opacity: .7; margin-left: 4px; }
+  .dash-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+  .dash-meta b { color: var(--text); }
+  .linkish { background: none; border: 0; color: var(--accent); cursor: pointer; font-weight: 600; font-size: 14px; padding: 0; }
+  #courses { margin-top: 20px; }
+  .more { text-align: center; margin-top: 24px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; display: none; }
 
-  .contact { text-align: center; }
-  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
-  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; text-align: center; }
-  @media (max-width: 700px) {
-    nav ul { display: none; }
-    header { padding: 64px 0 56px; }
-    .viewer .prev, .viewer .next { top: auto; bottom: 18px; transform: none; }
+  /* Contact */
+  .contact-card { position: relative; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 20px; padding: 56px; background: linear-gradient(160deg, var(--surface), var(--bg-2)); box-shadow: var(--shadow); display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .contact-card::before { content: ""; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 70%); pointer-events: none; }
+  .contact-card h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.03em; line-height: 1.1; }
+  .contact-card p { color: var(--muted); font-size: 16.5px; margin-top: 14px; max-width: 520px; }
+  .contact-links { display: grid; gap: 10px; position: relative; }
+  .clink { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: border-color .2s, transform .2s var(--ease); }
+  .clink:hover { text-decoration: none; border-color: var(--accent); transform: translateX(2px); }
+  .clink .ci { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .clink .ci svg { width: 18px; height: 18px; }
+  .clink b { display: block; font-size: 14.5px; font-weight: 600; }
+  .clink span { color: var(--muted); font-size: 13.5px; word-break: break-all; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--faint); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: var(--overlay); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s var(--ease), visibility 0s linear .25s; }
+  .modal.open { opacity: 1; visibility: visible; transition: opacity .25s var(--ease); }
+  .modal .dialog { width: min(1120px, 100%); height: min(860px, 100%); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden; transform: translateY(12px) scale(.98); transition: transform .3s var(--ease); box-shadow: 0 40px 100px -30px rgba(0,0,0,.7); }
+  .modal.open .dialog { transform: none; }
+  .modal .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 22px; border-bottom: 1px solid var(--border); }
+  .modal .bar .t { font-weight: 650; font-size: 16px; letter-spacing: -.01em; }
+  .modal .bar .s { color: var(--muted); font-size: 13.5px; }
+  .modal .bar .tools { display: flex; gap: 8px; flex: none; }
+  .modal .stage { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 22px; background: var(--bg-2); }
+  .modal .stage.zoomed { place-items: start; }
+  .modal .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .modal .foot .pos { color: var(--faint); font-size: 13px; }
+  .modal .foot .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .portrait { justify-self: center; max-width: 380px; order: -1; }
+    .about, .contact-card { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .nav-links { position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--border); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .2s var(--ease); }
+    .nav-links.open { transform: none; opacity: 1; visibility: visible; }
+    .nav-links a { padding: 12px 14px; font-size: 16px; }
+    .menu-btn { display: grid; }
+    .nav-contact { display: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 48px 0 64px; }
+    section.block { padding: 72px 0; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .portrait { max-width: 300px; }
+    .portrait::before { inset: 14px -14px -14px 14px; }
+    .portrait .tag { left: -10px; bottom: 20px; }
+    .fcard { grid-template-columns: 1fr; }
+    .fcard .thumb { border-left: 0; border-top: 1px solid var(--border); }
+    .filters { grid-template-columns: 1fr; }
+    .job summary { grid-template-columns: 1fr; }
+    .job .when { text-align: left; }
+    .contact-card { padding: 32px 24px; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .modal { padding: 0; }
+    .modal .dialog { border-radius: 0; height: 100%; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#">Mohamed Elbasheer</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#focus">Focus</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#certs">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3m-3 3 3 3m-6 0 2 2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.4 10.2 4 4 0 0 0 7 18z"/><path d="m9.5 14 1.8 1.8 3.4-3.6"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v6.35h-4v-5.63c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.73H10z"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-2.5 5 2.5-1.5-7.2"/><path d="m9.7 9 1.6 1.6 3-3.2"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
 
-<header>
+<header class="nav">
   <div class="wrap">
-    <div class="eyebrow">Cybersecurity Engineer</div>
-    <h1>Mohamed Elbasheer</h1>
-    <p class="lead">I help organizations secure identities, cloud workloads and compliance programs, with a focus on Microsoft Entra ID, Azure and Microsoft 365 security, and GRC.</p>
-    <p class="meta">Al Khobar, Saudi Arabia &nbsp;·&nbsp; 11+ years in IT &amp; cybersecurity &nbsp;·&nbsp; CISSP &nbsp;·&nbsp; PMP</p>
-    <div class="buttons">
-      <a class="btn primary" href="mailto:mohamed.elbasheer@outlook.com">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-abdulhaleem-elbasheer" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://www.credly.com/users/mohamed-elbasheer" target="_blank" rel="noopener">Credly badges</a>
-      <a class="btn ghost" href="#certs">View certifications</a>
+    <a class="brand" href="#home" aria-label="Mohamed Elbasheer, home"><span class="mark">ME</span><span>Mohamed Elbasheer</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch between dark and light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm nav-contact" href="#contact">Contact</a>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
-<section id="about">
+<main id="main">
+
+<section class="hero" id="home">
   <div class="wrap">
-    <h2><span>01.</span> About</h2>
-    <p>I've spent more than 11 years in IT and cybersecurity across Saudi Arabia, the UAE and Sudan, in sectors including oil &amp; gas, healthcare and technology.</p>
-    <p>My work sits where identity, cloud and governance meet: designing access controls that hold up in an audit, moving organizations onto Microsoft 365 and Azure without breaking what already works, and turning frameworks like ISO 27001 into controls people actually follow.</p>
-    <p>Languages: Arabic (native) and English (fluent).</p>
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Cybersecurity · Identity &amp; Access Management · Cloud Security · GRC</div>
+      <h1>Mohamed Elbasheer</h1>
+      <h2>Cybersecurity &amp; Identity Security Professional</h2>
+      <p class="lead">I help organizations strengthen identity security, protect cloud environments, and build practical security and compliance programs across enterprise technology environments.</p>
+      <div class="creds" aria-label="Credentials">
+        <span class="cred">CISSP</span><span class="cred">PMP</span><span class="cred">Security+</span><span class="cred exp">11+ Years Experience</span>
+      </div>
+      <div class="loc"><svg><use href="#i-pin"/></svg>Al Khobar, Saudi Arabia</div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#experience">Explore My Experience <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+      </div>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/mohamed-abdulhaleem-elbasheer" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+        <a href="https://www.credly.com/users/mohamed-elbasheer" target="_blank" rel="noopener"><svg><use href="#i-badge"/></svg>Credly</a>
+        <a href="mailto:mohamed.elbasheer@outlook.com"><svg><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="photo"><img src="assets/0%20moh%20elbasheer%20pro%20pict%20.jpg" alt="Portrait of Mohamed Elbasheer in a dark suit and blue tie" width="2576" height="2180" fetchpriority="high"></div>
+      <div class="tag"><div class="k">CISSP</div><div class="l">Certified Information<br>Systems Security Professional</div></div>
+    </div>
   </div>
 </section>
 
-<section id="focus">
+<section class="block" id="about">
   <div class="wrap">
-    <h2><span>02.</span> Focus areas</h2>
-    <div class="grid">
-      <div class="card">
+    <div class="sec-head reveal">
+      <div><div class="kicker">About</div><h2>Security that works where identity, cloud and governance meet.</h2></div>
+    </div>
+    <div class="about">
+      <div class="story reveal">
+        <p>I've spent <strong>more than 11 years</strong> in IT infrastructure and cybersecurity across <strong>Saudi Arabia, the UAE and Sudan</strong>, in healthcare, oil &amp; gas and enterprise technology.</p>
+        <p>My focus is <strong>identity</strong>: running the identity lifecycle end to end with <strong>Microsoft Entra ID and Active Directory</strong>, so the right people get the right access and lose it when they should.</p>
+        <p>Around that I secure <strong>cloud and Microsoft 365</strong> environments with baselines that hold up, and build <strong>governance, risk and compliance</strong> programs that turn frameworks into controls people actually follow.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><div class="k">11+</div><div class="l">Years in IT &amp; cybersecurity</div></div>
+        <div class="fact"><div class="k">3</div><div class="l">Countries: Saudi Arabia, UAE, Sudan</div></div>
+        <div class="fact wide"><div class="l">Core platforms</div><div class="chips-inline"><span class="pill">Microsoft Entra ID</span><span class="pill">Active Directory</span><span class="pill">Microsoft 365</span><span class="pill">Azure</span><span class="pill">Splunk</span><span class="pill">GRC platforms</span></div></div>
+        <div class="fact wide"><div class="l">Languages</div><div class="chips-inline"><span class="pill">Arabic (native)</span><span class="pill">English (fluent)</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="expertise">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Expertise</div><h2>Areas of expertise</h2></div>
+      <p>Identity first, backed by cloud security, governance and hands-on security operations.</p>
+    </div>
+    <div class="exp-grid">
+      <article class="panel reveal">
+        <div class="ico"><svg><use href="#i-key"/></svg></div>
         <h3>Identity &amp; Access Management</h3>
-        <p>Microsoft Entra ID, hybrid identity with on-premises Active Directory, Conditional Access, privileged access and access reviews.</p>
-      </div>
-      <div class="card">
-        <h3>Azure &amp; Microsoft 365 Security</h3>
-        <p>Security baselines, tenant hardening, and secure migrations from legacy platforms to Microsoft 365 and Azure.</p>
-      </div>
-      <div class="card">
+        <p>Who gets access to what, for how long, and how it's reviewed.</p>
+        <ul><li>Microsoft Entra ID</li><li>Active Directory</li><li>Hybrid Identity</li><li>Identity Lifecycle Management</li><li>RBAC</li><li>Conditional Access</li><li>Privileged Access Management</li><li>Access Reviews</li><li>Joiner, Mover, Leaver</li></ul>
+      </article>
+      <article class="panel reveal">
+        <div class="ico"><svg><use href="#i-cloud"/></svg></div>
+        <h3>Cloud &amp; Microsoft Security</h3>
+        <p>Secure foundations for Azure and Microsoft 365 tenants.</p>
+        <ul><li>Microsoft Azure</li><li>Microsoft 365 Security</li><li>Security Baselines</li><li>Cloud Identity</li><li>Tenant Hardening</li><li>Secure Cloud Migration</li></ul>
+      </article>
+      <article class="panel reveal">
+        <div class="ico"><svg><use href="#i-scale"/></svg></div>
         <h3>Governance, Risk &amp; Compliance</h3>
-        <p>ISO 27001, ISO 27005 risk assessment, IT general controls, SAMA frameworks, and GRC platforms such as Archer and ServiceNow GRC.</p>
-      </div>
-      <div class="card">
+        <p>Frameworks turned into working controls and evidence.</p>
+        <ul><li>ISO 27001</li><li>ISO 27005</li><li>NIST CSF</li><li>SAMA CSF</li><li>Saudi NCA ECC</li><li>IT General Controls</li><li>Risk Assessment</li><li>Security Policies</li></ul>
+      </article>
+      <article class="panel reveal">
+        <div class="ico"><svg><use href="#i-pulse"/></svg></div>
         <h3>Security Operations</h3>
-        <p>SIEM deployment and tuning with Splunk, alert triage, incident response, and data loss prevention with Forcepoint DLP.</p>
+        <p>Visibility, detection and response.</p>
+        <ul><li>Splunk SIEM</li><li>Security Monitoring</li><li>Incident Response</li><li>Forcepoint DLP</li><li>Security Operations</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Experience</div><h2>Professional experience</h2></div>
+      <p>Select a role to see responsibilities and technologies.</p>
+    </div>
+    <div class="timeline">
+      <div class="job reveal">
+        <details open>
+          <summary>
+            <div><div class="role">Information Security Lead – GRC &amp; IAM Specialist</div><div class="org">Confidential · Saudi Arabia</div></div>
+            <div><div class="when"><span class="now">Sep 2025 – Present</span></div><svg class="chev"><use href="#i-chev"/></svg></div>
+          </summary>
+          <div class="body">
+            <div><h4>Responsibilities</h4><ul><li>Governance, risk and compliance work, hands-on with the GRC platform and risk register.</li><li>IT general controls (ITGC) testing.</li><li>Identity and access management.</li></ul></div>
+            <div><h4>Technologies &amp; frameworks</h4><div class="tech"><span class="pill">GRC platform</span><span class="pill">Risk register</span><span class="pill">ITGC</span><span class="pill">IAM</span></div></div>
+          </div>
+        </details>
+      </div>
+      <div class="job past reveal">
+        <details>
+          <summary>
+            <div><div class="role">Technical Lead &amp; GRC Engineer</div><div class="org">CYBEROPS · Riyadh, Saudi Arabia · GRC consulting</div></div>
+            <div><div class="when">Mar 2025 – Aug 2025</div><svg class="chev"><use href="#i-chev"/></svg></div>
+          </summary>
+          <div class="body">
+            <div><h4>Key work</h4><ul><li>Led a digital transformation for a large client: moved legacy systems to Microsoft 365 and Azure.</li><li>Migrated all users from ManageEngine to Microsoft Entra ID with accounts kept intact.</li><li>Set security baselines and linked Entra ID with on-premises servers.</li><li>Implemented Odoo together with an Odoo Gold Partner.</li></ul></div>
+            <div><h4>Technologies</h4><div class="tech"><span class="pill">Microsoft 365</span><span class="pill">Azure</span><span class="pill">Microsoft Entra ID</span><span class="pill">Hybrid identity</span><span class="pill">ManageEngine</span><span class="pill">Odoo</span></div></div>
+          </div>
+        </details>
+      </div>
+      <div class="job past reveal">
+        <details>
+          <summary>
+            <div><div class="role">Information Security &amp; Data Privacy Governance Specialist</div><div class="org">Confidential · Saudi Arabia</div></div>
+            <div><div class="when">Dec 2023 – Feb 2025</div><svg class="chev"><use href="#i-chev"/></svg></div>
+          </summary>
+          <div class="body">
+            <div><h4>Key work</h4><ul><li>Information security and data privacy governance.</li><li>Data loss prevention with Forcepoint DLP.</li></ul></div>
+            <div><h4>Technologies</h4><div class="tech"><span class="pill">Forcepoint DLP</span><span class="pill">Data privacy</span><span class="pill">Security governance</span></div></div>
+          </div>
+        </details>
+      </div>
+      <div class="job past reveal">
+        <details>
+          <summary>
+            <div><div class="role">Earlier career</div><div class="org">United Arab Emirates &amp; Sudan</div></div>
+            <div><div class="when">Before Dec 2023</div><svg class="chev"><use href="#i-chev"/></svg></div>
+          </summary>
+          <div class="body">
+            <div class="earlier">
+              <div><b>G42 / Core42 · Abu Dhabi</b><span>Implemented Splunk on Windows Server and Linux, pushed agents across the environment and fine-tuned alerts; hands-on GRC platform, risk register and ITGC work.</span></div>
+              <div><b>SOC Analyst L1 · SEHA (Mafraq &amp; Liwa) · Abu Dhabi</b><span>Security alert monitoring and triage.</span></div>
+              <div><b>Department of Health · Abu Dhabi</b><span>Upgraded Windows Server 2012 to 2022.</span></div>
+              <div><b>Network Engineer · Sudan</b><span>Enterprise networking and IT infrastructure.</span></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p class="note reveal">Some employer names are kept confidential. Full details are available on request.</p>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Selected work</div><h2>Projects &amp; achievements</h2></div>
+      <p>Real engagements, described without confidential client details.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <div class="num">01</div>
+        <h3>Enterprise Microsoft 365 &amp; Azure migration</h3>
+        <dl>
+          <div><dt>Challenge</dt><dd>A large client running legacy systems needed to move to the cloud without losing what already worked.</dd></div>
+          <div><dt>My contribution</dt><dd>Led the digital transformation, moving legacy systems to Microsoft 365 and Azure and setting security baselines.</dd></div>
+          <div><dt>Outcome</dt><dd>The organization moved onto Microsoft 365 and Azure with security baselines in place.</dd></div>
+        </dl>
+        <div class="tech"><span class="pill">Microsoft 365</span><span class="pill">Azure</span><span class="pill">Security baselines</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="num">02</div>
+        <h3>Microsoft Entra ID identity migration</h3>
+        <dl>
+          <div><dt>Challenge</dt><dd>Every user identity had to move from ManageEngine to Microsoft Entra ID, alongside existing on-premises servers.</dd></div>
+          <div><dt>My contribution</dt><dd>Migrated all users to Entra ID and linked Entra ID with the on-premises servers for hybrid identity.</dd></div>
+          <div><dt>Outcome</dt><dd>All users moved to Entra ID with their accounts kept intact.</dd></div>
+        </dl>
+        <div class="tech"><span class="pill">Microsoft Entra ID</span><span class="pill">Hybrid identity</span><span class="pill">ManageEngine</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="num">03</div>
+        <h3>Splunk SIEM deployment</h3>
+        <dl>
+          <div><dt>Challenge</dt><dd>The environment needed centralized security visibility across Windows and Linux systems.</dd></div>
+          <div><dt>My contribution</dt><dd>Installed Splunk on Windows Server and Linux, pushed Splunk agents across the environment and fine-tuned alerts.</dd></div>
+          <div><dt>Outcome</dt><dd>Security logs flowing into Splunk, with an initial set of tuned alerts.</dd></div>
+        </dl>
+        <div class="tech"><span class="pill">Splunk</span><span class="pill">Windows Server</span><span class="pill">Linux</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="num">04</div>
+        <h3>GRC programs &amp; risk management</h3>
+        <dl>
+          <div><dt>Challenge</dt><dd>Organizations needed structured risk management and evidence that controls work.</dd></div>
+          <div><dt>My contribution</dt><dd>Built risk registers, ran IT general controls testing and risk assessments using ISO 27005, and worked hands-on with GRC platforms such as Archer and ServiceNow GRC.</dd></div>
+          <div><dt>Outcome</dt><dd>Risks tracked in a register and controls tested against defined criteria.</dd></div>
+        </dl>
+        <div class="tech"><span class="pill">ISO 27001</span><span class="pill">ISO 27005</span><span class="pill">ITGC</span><span class="pill">Archer</span><span class="pill">ServiceNow GRC</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="num">05</div>
+        <h3>Healthcare infrastructure modernization</h3>
+        <dl>
+          <div><dt>Challenge</dt><dd>Critical healthcare servers were running Windows Server 2012.</dd></div>
+          <div><dt>My contribution</dt><dd>Upgraded the servers from Windows Server 2012 to 2022.</dd></div>
+          <div><dt>Outcome</dt><dd>Servers moved to a current, supported Windows Server release.</dd></div>
+        </dl>
+        <div class="tech"><span class="pill">Windows Server 2022</span><span class="pill">Healthcare IT</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Certifications</div><h2>Certifications &amp; continuous learning</h2></div>
+      <div class="cert-summary" id="cert-summary"></div>
+    </div>
+
+    <div class="group-title reveal"><h3>Professional certifications</h3><p><a href="https://www.credly.com/users/mohamed-elbasheer" target="_blank" rel="noopener">View my verified badges on Credly ↗</a></p></div>
+    <div class="featured" id="featured"></div>
+    <div class="cert-grid" id="pro"></div>
+
+    <div class="group-title reveal"><h3>Professional certificates &amp; specializations</h3><p>Each links to its official verification page.</p></div>
+    <div class="cert-grid" id="spec"></div>
+
+    <div class="group-title reveal"><h3>Courses</h3><p>Search and filter all completed courses.</p></div>
+    <div class="dash reveal">
+      <div class="filters">
+        <label class="field"><span class="sr-only">Search courses by title</span><svg><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search by course title…" autocomplete="off"></label>
+        <label><span class="sr-only">Filter by provider</span><select id="provider"><option value="">All providers</option></select></label>
+      </div>
+      <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+      <div class="dash-meta"><div id="count" aria-live="polite"></div><button type="button" class="linkish" id="reset">Clear filters</button></div>
+    </div>
+    <div class="cert-grid" id="courses"></div>
+    <div class="empty" id="empty">No courses match those filters.</div>
+    <div class="more"><button type="button" class="btn btn-ghost" id="more"></button></div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <div class="kicker" style="color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px">Contact</div>
+        <h2>Let's talk about identity, cloud security or GRC.</h2>
+        <p>I'm open to professional opportunities and consulting conversations across Saudi Arabia and the GCC. The fastest way to reach me is by email.</p>
+        <div class="cta"><a class="btn btn-primary" href="mailto:mohamed.elbasheer@outlook.com"><svg><use href="#i-mail"/></svg>Email me</a></div>
+      </div>
+      <div class="contact-links">
+        <a class="clink" href="mailto:mohamed.elbasheer@outlook.com"><span class="ci"><svg><use href="#i-mail"/></svg></span><div><b>Email</b><span>mohamed.elbasheer@outlook.com</span></div></a>
+        <a class="clink" href="https://www.linkedin.com/in/mohamed-abdulhaleem-elbasheer" target="_blank" rel="noopener"><span class="ci"><svg><use href="#i-in"/></svg></span><div><b>LinkedIn</b><span>linkedin.com/in/mohamed-abdulhaleem-elbasheer</span></div></a>
+        <a class="clink" href="https://www.credly.com/users/mohamed-elbasheer" target="_blank" rel="noopener"><span class="ci"><svg><use href="#i-badge"/></svg></span><div><b>Credly</b><span>credly.com/users/mohamed-elbasheer</span></div></a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <h2><span>03.</span> Selected work</h2>
-    <ul class="work">
-      <li><strong>Enterprise move to Microsoft 365 &amp; Azure.</strong> Led a digital transformation for a large client: moved legacy systems to Microsoft 365 and Azure, migrated every user from ManageEngine to Microsoft Entra ID with accounts kept intact, set security baselines and connected cloud identity to on-premises servers.</li>
-      <li><strong>Splunk SIEM rollout.</strong> Installed Splunk on Windows Server and Linux, pushed agents across the environment and tuned the first set of detection alerts.</li>
-      <li><strong>GRC programs.</strong> Built risk registers, ran IT general controls testing and worked hands-on with GRC platforms for enterprise environments.</li>
-      <li><strong>Healthcare infrastructure upgrade.</strong> Upgraded critical servers from Windows Server 2012 to 2022.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="certs">
-  <div class="wrap">
-    <h2><span>04.</span> Certifications</h2>
-    <p class="note" id="cert-summary">Click any certificate to view it full size.</p>
-    <p class="note"><a href="https://www.credly.com/users/mohamed-elbasheer" target="_blank" rel="noopener">See my verified digital badges on Credly ↗</a></p>
-
-    <h3 class="sub">Professional certifications</h3>
-    <div class="cert-grid" id="pro-certs"></div>
-    <div class="badges">
-      <span class="badge">Cisco CCNP Switch</span>
-      <span class="badge">Registered with the Saudi Council of Engineers</span>
-    </div>
-
-    <h3 class="sub">Professional certificates &amp; specializations</h3>
-    <p class="note">Each one links to its official verification page.</p>
-    <div class="cert-grid" id="spec-certs"></div>
-
-    <h3 class="sub">Courses</h3>
-    <div class="toolbar">
-      <input type="search" id="course-search" placeholder="Search courses or providers…" aria-label="Search courses">
-      <div class="chips" id="course-chips" role="group" aria-label="Filter courses by topic"></div>
-      <div class="count" id="course-count"></div>
-    </div>
-    <div class="cert-grid small" id="course-certs"></div>
-    <div class="more"><button type="button" class="btn ghost" id="show-more"></button></div>
-  </div>
-</section>
-
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2><span>05.</span> Get in touch</h2>
-    <p>Want to talk about identity, cloud security or GRC? Send me an email and I'll get back to you.</p>
-    <div class="buttons" style="justify-content:center">
-      <a class="btn primary" href="mailto:mohamed.elbasheer@outlook.com">mohamed.elbasheer@outlook.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-abdulhaleem-elbasheer" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://www.credly.com/users/mohamed-elbasheer" target="_blank" rel="noopener">Credly</a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  © 2026 Mohamed Elbasheer · Hosted on GitHub Pages
+  <div class="wrap"><span>© 2026 Mohamed Elbasheer · Al Khobar, Saudi Arabia</span><span>Registered with the Saudi Council of Engineers</span></div>
 </footer>
 
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Certificate viewer">
-  <button class="ctrl close" id="v-close" aria-label="Close">×</button>
-  <button class="ctrl prev" id="v-prev" aria-label="Previous certificate">‹</button>
-  <button class="ctrl next" id="v-next" aria-label="Next certificate">›</button>
-  <div class="stage" id="v-stage"></div>
-  <div class="caption">
-    <div class="name" id="v-name"></div>
-    <div class="issuer" id="v-issuer"></div>
-    <a id="v-verify" href="#" target="_blank" rel="noopener">Verify this certificate ↗</a>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
+  <div class="dialog">
+    <div class="bar">
+      <div><div class="t" id="m-title"></div><div class="s" id="m-sub"></div></div>
+      <div class="tools">
+        <button class="icon-btn" id="m-zoom" type="button" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></button>
+        <button class="icon-btn" id="m-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="stage" id="m-stage"></div>
+    <div class="foot">
+      <div class="pos" id="m-pos"></div>
+      <div class="acts">
+        <button class="btn btn-ghost btn-sm" id="m-prev" type="button">‹ Previous</button>
+        <button class="btn btn-ghost btn-sm" id="m-next" type="button">Next ›</button>
+        <a class="btn btn-ghost btn-sm" id="m-img" href="#" target="_blank" rel="noopener">Open image <svg><use href="#i-ext"/></svg></a>
+        <a class="btn btn-primary btn-sm" id="m-verify" href="#" target="_blank" rel="noopener">Verify certificate <svg><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-  // g: pro | spec | course. Local images (f) are captures of the certificate; Coursera ones (k) come from Coursera's verification pages.
-  // crop is where the certificate sits inside the image: [x, y, w, h].
   const ITEMS = [{"g":"pro","n":"CISSP","i":"ISC2 · Certified Information Systems Security Professional · 2026","f":"cissp.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"PMP","i":"PMI · Project Management Professional · 2026","f":"pmp.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"ISC2 CC","i":"ISC2 · Certified in Cybersecurity · 2024","f":"isc2-cc.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"CompTIA Security+ ce","i":"CompTIA · earned 2023","f":"security-plus.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"ITIL 4 Foundation","i":"PeopleCert / AXELOS · IT Service Management · 2022","f":"itil-4.jpg","crop":[474,0.5,547,773]},{"g":"pro","n":"Splunk Core Certified Power User","i":"Splunk · 2023","f":"splunk-power-user.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"Fortinet Certified Fundamentals in Cybersecurity","i":"Fortinet Training Institute · earned 2024","f":"fortinet-fcf.jpg","crop":[235.5,25,1024,724]},{"g":"spec","n":"Google Cybersecurity","i":"Google · Professional Certificate","d":"2023-09-23","f":"google-cybersecurity.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/professional-cert/8ML8HWUCGW3J","c":"Security & GRC"},{"g":"spec","n":"Google IT Support","i":"Google · Professional Certificate","d":"2023-07-09","f":"google-it-support.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/professional-cert/AG6JGXKM3FMW","c":"IT & Systems"},{"g":"spec","n":"Splunk Search Expert","i":"Splunk · Specialization","d":"2023-10-04","f":"splunk-search-expert.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/specialization/VRQ7N8D2622H","c":"Security & GRC"},{"g":"course","n":"Managing Cybersecurity Incidents and Disasters","i":"Kennesaw State University","d":"2024-12-17","f":"ksu-incidents-disasters.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/BO7G83TSLXLC","c":"Security & GRC"},{"g":"course","n":"Enterprise and Infrastructure Security","i":"New York University","d":"2024-04-03","f":"nyu-enterprise-infrastructure-security.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/4FFUSDB82TJW","c":"Security & GRC"},{"g":"course","n":"Palo Alto Networks Cybersecurity Foundation","i":"Palo Alto Networks","d":"2024-07-03","f":"paloalto-cybersecurity-foundation.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/NVPA24L3B8JR","c":"Security & GRC"},{"g":"course","n":"Introducing Security: Aligning Asset and Risk Management","i":"ISC2","d":"2024-02-20","f":"isc2-asset-risk-management.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/SWCF9MADBBZM","c":"Security & GRC"},{"g":"course","n":"Windows Server Management and Security","i":"University of Colorado","d":"2024-05-05","f":"windows-server-security.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/PYUUHPU96PLQ","c":"IT & Systems"},{"g":"course","n":"Wireshark for Basic Network Security Analysis","i":"Coursera Project Network","d":"2024-04-21","f":"wireshark.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/4HPLJ26X2WLB","c":"Security & GRC"},{"g":"course","n":"Introduction to Project Management","i":"IBM","d":"2024-06-19","f":"ibm-project-management.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/QXP8SCZSED35","c":"Project Management"},{"g":"course","n":"Windows Server 2019 Administration","i":"Udemy","d":"2023-08-30","f":"udemy-windows-server-2019.jpg","crop":[235.5,6.5,1024,761],"v":"https://ude.my/UC-45ba45e6-3261-4a15-b8f3-fe5435d99c0f","c":"IT & Systems"},{"g":"course","n":"Technical Support Fundamentals","i":"Google","d":"2020-12-13","k":"KD54PFDHAVB6","c":"IT & Systems"},{"g":"course","n":"Introduction to Microsoft Azure Cloud Services","i":"Microsoft","d":"2022-05-16","k":"P2H98DGZPYTC","c":"Cloud & Identity"},{"g":"course","n":"The Bits and Bytes of Computer Networking","i":"Google","d":"2023-02-27","k":"AWUVZVDGT8L9","c":"IT & Systems"},{"g":"course","n":"Learning How to Learn: Powerful mental tools to help you master tough subjects","i":"Deep Teaching Solutions","d":"2023-02-25","k":"K8QGZ4ZTN5ZH","c":"Productivity & Other"},{"g":"course","n":"Introduction to Python for Cybersecurity","i":"Infosec","d":"2023-02-28","k":"U4FFJB5E5H8Q","c":"Security & GRC"},{"g":"course","n":"Operating Systems and You: Becoming a Power User","i":"Google","d":"2023-06-04","k":"X7BUDZV2JW7S","c":"IT & Systems"},{"g":"course","n":"IT Security: Defense against the digital dark arts","i":"Google","d":"2023-07-09","k":"PE32RERSD5P4","c":"Security & GRC"},{"g":"course","n":"System Administration and IT Infrastructure Services","i":"Google","d":"2023-06-13","k":"T4YSVH8FSWL5","c":"IT & Systems"},{"g":"course","n":"Play It Safe: Manage Security Risks","i":"Google","d":"2023-08-18","k":"S7Z4RXNGEH6P","c":"Security & GRC"},{"g":"course","n":"Foundations of Cybersecurity","i":"Google","d":"2023-07-09","k":"XP4J37ETC4DA","c":"Security & GRC"},{"g":"course","n":"Connect and Protect: Networks and Network Security","i":"Google","d":"2023-08-23","k":"NPYZA8K3HM24","c":"Security & GRC"},{"g":"course","n":"Chronicle SIEM: Outcomes & Functions","i":"Google Cloud · Project","d":"2023-08-25","k":"9KWMPWE2GKWM","c":"Security & GRC"},{"g":"course","n":"Assets, Threats, and Vulnerabilities","i":"Google","d":"2023-08-29","k":"68ZC66V5QF87","c":"Security & GRC"},{"g":"course","n":"Sound the Alarm: Detection and Response","i":"Google","d":"2023-09-06","k":"YCKEGUGLNSEL","c":"Security & GRC"},{"g":"course","n":"Tools of the Trade: Linux and SQL","i":"Google","d":"2023-09-09","k":"TZPAZ9CQHZ6S","c":"Security & GRC"},{"g":"course","n":"Automate Cybersecurity Tasks with Python","i":"Google","d":"2023-09-16","k":"B9J57W49GUGS","c":"Security & GRC"},{"g":"course","n":"Put It to Work: Prepare for Cybersecurity Jobs","i":"Google","d":"2023-09-23","k":"6M3J48VWTSM7","c":"Security & GRC"},{"g":"course","n":"Splunk Search Expert 101","i":"Splunk","d":"2023-09-27","k":"TGUKLPFQA47N","c":"Security & GRC"},{"g":"course","n":"Splunk Search Expert 103","i":"Splunk","d":"2023-10-04","k":"YGNJVZDGKWNQ","c":"Security & GRC"},{"g":"course","n":"Splunk Search Expert 102","i":"Splunk","d":"2023-09-30","k":"G42J6AZWRJ2G","c":"Security & GRC"},{"g":"course","n":"A General Approach to Risk Management","i":"Kennesaw State University","d":"2024-02-27","k":"WCGKD3DBY6PK","c":"Security & GRC"},{"g":"course","n":"Cybersecurity Foundations for Risk Management","i":"Kennesaw State University","d":"2024-02-21","k":"XA6NPR8JYZ94","c":"Security & GRC"},{"g":"course","n":"Dominant Risk Management Standards and Frameworks","i":"Kennesaw State University","d":"2024-04-02","k":"P2YUMF4ED32L","c":"Security & GRC"},{"g":"course","n":"Foundations of Project Management","i":"Google","d":"2024-04-02","k":"4NZVQ8FP3AKS","c":"Project Management"},{"g":"course","n":"Write Professional Emails in English","i":"Georgia Institute of Technology","d":"2024-04-03","k":"V2MY5P47ZQV7","c":"Productivity & Other"},{"g":"course","n":"Security Principles","i":"ISC2","d":"2024-04-03","k":"7RJDN5KCSNR6","c":"Security & GRC"},{"g":"course","n":"NIST CSF","i":"Infosec","d":"2024-04-03","k":"HD5MLFQLA4H2","c":"Security & GRC"},{"g":"course","n":"Linux Server Management and Security","i":"University of Colorado","d":"2024-04-19","k":"EHZ7RETTM9PT","c":"IT & Systems"},{"g":"course","n":"Implementing a Risk Management Framework","i":"Kennesaw State University","d":"2024-04-21","k":"29JMLJTDW2AV","c":"Security & GRC"},{"g":"course","n":"Securing Linux Systems","i":"LearnQuest","d":"2024-04-21","k":"TESP6EDPB63E","c":"Security & GRC"},{"g":"course","n":"NIST DoD RMF","i":"Infosec","d":"2024-04-26","k":"XUYW8T7K4KKP","c":"Security & GRC"},{"g":"course","n":"Introduction to Google Workspace Administration","i":"Google Cloud","d":"2024-04-27","k":"MQVJRQX5YAA2","c":"Cloud & Identity"},{"g":"course","n":"Technical Deep Dive with Incident Response Tools","i":"Infosec","d":"2024-05-29","k":"VNMQMRN6N4W4","c":"Security & GRC"},{"g":"course","n":"NIST 800-171","i":"Infosec","d":"2024-05-09","k":"TTEREE4QZFFP","c":"Security & GRC"},{"g":"course","n":"The Foundations of Cybersecurity","i":"Kennesaw State University","d":"2024-06-10","k":"3BT9TLVN4RJB","c":"Security & GRC"},{"g":"course","n":"Cameras, Exposure, and Photography","i":"Michigan State University","d":"2024-06-13","k":"JZGEAV3PLC2T","c":"Productivity & Other"},{"g":"course","n":"Fundamentals of Graphic Design","i":"California Institute of the Arts","d":"2024-06-12","k":"ZA2D4PE37L54","c":"Productivity & Other"},{"g":"course","n":"Google Workspace Data Governance","i":"Google Cloud","d":"2024-06-21","k":"X4SSARGZJ3E2","c":"Cloud & Identity"},{"g":"course","n":"Project Initiation: Starting a Successful Project","i":"Google","d":"2024-06-15","k":"AU7ZE2LMCKZH","c":"Project Management"},{"g":"course","n":"Windows Registry Forensics","i":"Infosec","d":"2024-07-07","k":"3MXYTRDMZLKP","c":"Security & GRC"},{"g":"course","n":"Planning, Auditing and Maintaining Enterprise Systems","i":"University of Colorado","d":"2024-06-23","k":"ZBCNDLJTVULE","c":"IT & Systems"},{"g":"course","n":"Introduction to Computers and Operating Systems and Security","i":"Microsoft","d":"2024-07-09","k":"8E2ET6D98TRG","c":"IT & Systems"},{"g":"course","n":"Introduction to Cybersecurity for Business","i":"University of Colorado","d":"2024-07-11","k":"MLDEGWJXVZ4H","c":"Security & GRC"},{"g":"course","n":"Real-Time Cyber Threat Detection and Mitigation","i":"New York University","d":"2024-07-31","k":"PCQLJP2HDY8Z","c":"Security & GRC"},{"g":"course","n":"Execution, Persistence, Privilege Escalation and Evasion","i":"Infosec","d":"2024-08-06","k":"XGWGQWKNALN7","c":"Security & GRC"},{"g":"course","n":"Foundations of User Experience (UX) Design","i":"Google","d":"2024-08-11","k":"ZJD9RDBCGR1E","c":"Productivity & Other"},{"g":"course","n":"Secure Access with Azure Active Directory","i":"Microsoft","d":"2024-08-04","k":"4D4CGDVZJBL6","c":"Cloud & Identity"},{"g":"course","n":"Crash Course on Python","i":"Google","d":"2024-08-25","k":"KJ7LKXJ7N256","c":"IT & Systems"},{"g":"course","n":"Using Python to Interact with the Operating System","i":"Google","d":"2024-08-12","k":"FWGO6YOJEE6F","c":"IT & Systems"},{"g":"course","n":"Microsoft Azure Management Tools and Security Solutions","i":"Microsoft","d":"2025-03-29","k":"VBEORII0ESP1","c":"Cloud & Identity"},{"g":"course","n":"Introduction to Cloud Computing","i":"IBM","d":"2025-05-13","k":"ZI2K5MVFDF4M","c":"Cloud & Identity"},{"g":"course","n":"Cybersecurity Case Studies and Capstone Project","i":"IBM","d":"2025-04-08","k":"6Q5PF27MOESM","c":"Security & GRC"},{"g":"course","n":"Health Information Technology Fundamentals","i":"Johns Hopkins University","d":"2025-06-26","k":"EPJLADBN3EDO","c":"Healthcare IT"},{"g":"course","n":"The Critical Role of IT Support Staff in Healthcare","i":"Johns Hopkins University","d":"2025-06-05","k":"039F13CKS3UI","c":"Healthcare IT"},{"g":"course","n":"Operations and Patient Safety for Healthcare IT Staff","i":"Johns Hopkins University","d":"2025-07-14","k":"AMX9ERXDO65A","c":"Healthcare IT"},{"g":"course","n":"Healthcare Data Security, Privacy, and Compliance","i":"Johns Hopkins University","d":"2025-07-23","k":"Y4THY2Z3XNWX","c":"Healthcare IT"},{"g":"course","n":"Gmail","i":"Google Cloud","d":"2025-10-28","k":"2ZR6207HN6L8","c":"Productivity & Other"},{"g":"course","n":"Google Calendar","i":"Google Cloud","d":"2025-11-06","k":"N4J1NQILTUQQ","c":"Productivity & Other"},{"g":"course","n":"Google Meet","i":"Google Cloud","d":"2025-11-18","k":"TME4FEEAA0TN","c":"Productivity & Other"},{"g":"course","n":"Google Drive","i":"Google Cloud","d":"2025-11-12","k":"VGGPKV7S70NC","c":"Productivity & Other"},{"g":"course","n":"Google Sheets","i":"Google Cloud","d":"2025-12-09","k":"6NGEPIITGW91","c":"Productivity & Other"},{"g":"course","n":"Google Docs","i":"Google Cloud","d":"2025-11-30","k":"TCDTSD9UNCCD","c":"Productivity & Other"},{"g":"course","n":"Google Slides","i":"Google Cloud","d":"2025-12-17","k":"BVGDPZZ16LGT","c":"Productivity & Other"},{"g":"course","n":"Google Chat","i":"Google Cloud","d":"2025-12-21","k":"0CQ7I1B9OZN9","c":"Productivity & Other"},{"g":"course","n":"Google Sheets - Advanced Topics","i":"Google Cloud","d":"2025-12-28","k":"X17599ID2TCK","c":"Productivity & Other"},{"g":"course","n":"Getting Started with Microsoft Entra","i":"Whizlabs","d":"2026-02-05","k":"TNPOPKJADBNC","c":"Cloud & Identity"},{"g":"course","n":"Governance and Risk Management Concepts","i":"Packt","d":"2026-03-17","k":"HDOPHJ9JWU2X","c":"Security & GRC"},{"g":"course","n":"Introduction to Cybersecurity Essentials","i":"IBM","d":"2026-03-25","k":"ED4SIC2JF39W","c":"Security & GRC"},{"g":"course","n":"Incident Response and Digital Forensics","i":"IBM","d":"2026-03-29","k":"TS1WS3K7FPJ8","c":"Security & GRC"},{"g":"course","n":"Network Security","i":"Cisco","d":"2026-03-26","k":"UAA66J702R85","c":"Security & GRC"},{"g":"course","n":"IT Risk Assessment Practices","i":"Packt","d":"2026-03-31","k":"77EMP1RERCLC","c":"Security & GRC"},{"g":"course","n":"Information Technology and Security Principles","i":"Packt","d":"2026-04-12","k":"M7TWKSI9PLMY","c":"Security & GRC"},{"g":"course","n":"Risk Response and Reporting Effectively","i":"Packt","d":"2026-04-02","k":"E2BDW45MWK9J","c":"Security & GRC"},{"g":"course","n":"Identity Protection and Governance","i":"Microsoft","d":"2026-09-12","k":"PSDMFEVK8XBQ","c":"Cloud & Identity"},{"g":"spec","n":"Cybersecurity Risk Management Frameworks","i":"Kennesaw State University · Specialization","d":"2024-04-21","k":"X5PDFUPPDZSF","s":1,"c":"Security & GRC"},{"g":"spec","n":"Healthcare IT Support","i":"Johns Hopkins University · Specialization","d":"2025-07-23","k":"P6O1W7159XED","s":1,"c":"Healthcare IT"},{"g":"spec","n":"Cybersecurity Risk Management Framework (NIST)","i":"Infosec · Specialization","d":"2024-05-09","k":"6UWKG7BE7ZPC","s":1,"c":"Security & GRC"},{"g":"spec","n":"Getting Started with Google Workspace","i":"Google Cloud · Specialization","d":"2025-12-28","k":"QBWM8MUGPM9N","s":1,"c":"Productivity & Other"},{"g":"spec","n":"CRISC: Certified in Risk and Information Systems Control (course series)","i":"Packt · Specialization","d":"2026-04-12","k":"7FLBBY1679H1","s":1,"c":"Security & GRC"}];
 
+  // ---- Data preparation -------------------------------------------------
   const LOCAL_SHOT = [1495, 774];
   const COURSERA_SHOT = [1772, 928];
   const COURSERA_COURSE_CROP = [286, 0, 1198, 927];
   const COURSERA_SPEC_CROP = [322, 0, 1144, 903];
-  const INITIAL_COURSES = 20;
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const CATEGORIES = ["Security & GRC", "Cloud & Identity", "IT & Systems", "Healthcare IT", "Project Management", "Productivity & Other"];
+  const INITIAL = 24;
+
+  // Extra details for the professional certifications (year, full name, featured)
+  const PRO_META = {
+    "CISSP": { full: "Certified Information Systems Security Professional", issuer: "ISC2", year: "2026", featured: true },
+    "PMP": { full: "Project Management Professional", issuer: "Project Management Institute (PMI)", year: "2026", featured: true },
+    "ISC2 CC": { full: "Certified in Cybersecurity", issuer: "ISC2", year: "2024" },
+    "CompTIA Security+ ce": { issuer: "CompTIA", year: "Earned 2023" },
+    "ITIL 4 Foundation": { issuer: "PeopleCert / AXELOS", year: "2022" },
+    "Splunk Core Certified Power User": { issuer: "Splunk", year: "2023" },
+    "Fortinet Certified Fundamentals in Cybersecurity": { issuer: "Fortinet Training Institute", year: "Earned 2024" }
+  };
 
   ITEMS.forEach(it => {
     if (it.k) {
@@ -281,189 +695,245 @@
       it.shot = COURSERA_SHOT;
       it.crop = it.s ? COURSERA_SPEC_CROP : COURSERA_COURSE_CROP;
       it.v = "https://coursera.org/verify/" + (it.s ? "specialization/" : "") + it.k;
-    } else {
+    } else if (it.f) {
       it.src = "certs/" + it.f;
       it.shot = LOCAL_SHOT;
     }
-    it.label = it.d ? it.i + " · " + MONTHS[+it.d.slice(5, 7) - 1] + " " + it.d.slice(0, 4) : it.i;
+    it.provider = (it.i || "").split(" · ")[0];
+    if (it.g === "pro" && PRO_META[it.n]) Object.assign(it, { issuer: PRO_META[it.n].issuer, year: PRO_META[it.n].year, full: PRO_META[it.n].full, featured: PRO_META[it.n].featured });
+    it.when = it.d ? MONTHS[+it.d.slice(5, 7) - 1] + " " + it.d.slice(0, 4) : "";
+    it.label = it.g === "pro" ? [it.issuer, it.year].filter(Boolean).join(" · ") : [it.i, it.when].filter(Boolean).join(" · ");
   });
+  ITEMS.push({ g: "pro", n: "Cisco CCNP Switch", issuer: "Cisco", provider: "Cisco", label: "Cisco", textOnly: true });
 
-  const byDateDesc = (a, b) => (b.d || "").localeCompare(a.d || "");
+  const byDate = (a, b) => (b.d || "").localeCompare(a.d || "");
   const PRO = ITEMS.filter(i => i.g === "pro");
-  const SPEC = ITEMS.filter(i => i.g === "spec").sort(byDateDesc);
-  const COURSES = ITEMS.filter(i => i.g === "course").sort(byDateDesc);
-  const TOPICS = ["All", "Security & GRC", "Cloud & Identity", "IT & Systems", "Healthcare IT", "Project Management", "Productivity & Other"];
+  const FEATURED = PRO.filter(i => i.featured);
+  const PRO_REST = PRO.filter(i => !i.featured);
+  const SPEC = ITEMS.filter(i => i.g === "spec").sort(byDate);
+  const COURSES = ITEMS.filter(i => i.g === "course").sort(byDate);
 
-  let topic = "All", query = "", showAll = false;
-  let visible = [];   // the certificates currently on the page, in order (for the viewer's arrows)
+  // ---- Helpers ----------------------------------------------------------
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const svgUse = (id, cls) => { const ns = "http://www.w3.org/2000/svg"; const s = document.createElementNS(ns, "svg"); if (cls) s.setAttribute("class", cls); const u = document.createElementNS(ns, "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s; };
 
-  document.getElementById("cert-summary").textContent =
-    PRO.length + " certifications · " + SPEC.length + " professional certificates & specializations · " + COURSES.length + " courses. Click any certificate to view it full size.";
-
-  // A box of the given size showing only the certificate part of the image.
+  // Shows only the certificate area [x, y, w, h] of the image inside a box of boxW x boxH.
   function cropBox(it, boxW, boxH, eager) {
     const [x, y, w] = it.crop;
-    const box = document.createElement("div");
-    box.className = "crop";
-    box.style.width = boxW + "px";
-    box.style.height = boxH + "px";
-    const img = document.createElement("img");
-    img.src = it.src;
-    img.alt = it.n + " certificate";
-    img.loading = eager ? "eager" : "lazy";
-    img.decoding = "async";
-    const scale = boxW / w;
-    img.style.width = (it.shot[0] * scale) + "px";
-    img.style.height = (it.shot[1] * scale) + "px";
-    img.style.left = (-x * scale) + "px";
-    img.style.top = (-y * scale) + "px";
+    const box = el("div", "crop");
+    box.style.width = boxW + "px"; box.style.height = boxH + "px";
+    const img = el("img");
+    img.src = it.src; img.alt = it.n + " certificate" + (it.provider ? " issued by " + it.provider : "");
+    img.loading = eager ? "eager" : "lazy"; img.decoding = "async";
+    const s = boxW / w;
+    Object.assign(img.style, { width: it.shot[0] * s + "px", height: it.shot[1] * s + "px", left: -x * s + "px", top: -y * s + "px" });
     box.appendChild(img);
     return box;
   }
-
-  // Largest size of the certificate that fits inside maxW x maxH.
   function fit(it, maxW, maxH) {
     const r = it.crop[2] / it.crop[3];
     let w = maxW, h = maxW / r;
     if (h > maxH) { h = maxH; w = maxH * r; }
-    return [Math.floor(w), Math.floor(h)];
+    return [Math.max(1, Math.floor(w)), Math.max(1, Math.floor(h))];
+  }
+  function placeThumb(frame, it) {
+    const cs = getComputedStyle(frame);
+    const w = frame.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const [bw, bh] = fit(it, w, h);
+    frame.innerHTML = "";
+    frame.appendChild(cropBox(it, bw, bh));
   }
 
-  function card(it) {
-    const btn = document.createElement("button");
-    btn.className = "cert";
-    btn.type = "button";
-    btn.setAttribute("aria-label", "View " + it.n + " certificate");
-    const frame = document.createElement("div");
-    frame.className = "frame";
-    btn.appendChild(frame);
-    const info = document.createElement("div");
-    info.className = "info";
-    info.innerHTML = '<div class="name"></div><div class="issuer"></div><div class="view">View certificate →</div>';
-    info.querySelector(".name").textContent = it.n;
-    info.querySelector(".issuer").textContent = it.label;
-    btn.appendChild(info);
-    btn.addEventListener("click", () => openViewer(it));
-    return { btn, frame };
-  }
+  // ---- Cards ------------------------------------------------------------
+  const thumbs = [];   // [frame, item] to re-layout on resize
 
-  function fill(containerId, list) {
-    const box = document.getElementById(containerId);
-    box.innerHTML = "";
-    const made = list.map(it => { const c = card(it); box.appendChild(c.btn); return [it, c.frame]; });
-    made.forEach(([it, frame]) => {
-      const [bw, bh] = fit(it, frame.clientWidth - 24, frame.clientHeight - 24);
-      frame.appendChild(cropBox(it, bw, bh));
-    });
-  }
-
-  function matchingCourses() {
-    const q = query.trim().toLowerCase();
-    return COURSES.filter(c => (topic === "All" || c.c === topic) &&
-      (!q || (c.n + " " + c.i).toLowerCase().includes(q)));
-  }
-
-  function renderCourses() {
-    const all = matchingCourses();
-    const filtering = topic !== "All" || query.trim() !== "";
-    const shown = (filtering || showAll) ? all : all.slice(0, INITIAL_COURSES);
-    fill("course-certs", shown);
-    document.getElementById("course-count").textContent =
-      all.length === COURSES.length ? COURSES.length + " courses" : all.length + " of " + COURSES.length + " courses";
-    const more = document.getElementById("show-more");
-    if (shown.length < all.length) {
-      more.style.display = "";
-      more.textContent = "Show all " + all.length + " courses";
-    } else {
-      more.style.display = "none";
+  function certCard(it) {
+    if (it.textOnly) {
+      const c = el("div", "ccard textonly");
+      const f = el("div", "frame"); f.innerHTML = '<div><div class="big"></div><div>Certificate image not on file</div></div>'; f.querySelector(".big").textContent = it.n.replace("Cisco ", "");
+      c.append(f);
+      const info = el("div", "info"); info.append(el("div", "name", it.n), el("div", "issuer", it.label)); c.append(info);
+      return c;
     }
-    visible = PRO.concat(SPEC, shown);
+    const b = el("button", "ccard"); b.type = "button";
+    b.setAttribute("aria-label", "View " + it.n + " certificate");
+    const f = el("div", "frame"); b.append(f); thumbs.push([f, it]);
+    const info = el("div", "info");
+    info.append(el("div", "name", it.n), el("div", "issuer", it.label));
+    const act = el("div", "act", "View certificate "); act.append(svgUse("i-arrow")); act.querySelector("svg").style.cssText = "width:14px;height:14px";
+    if (it.v) { const vt = el("span", "verify-tag"); vt.append(svgUse("i-check"), document.createTextNode("Verification link")); info.append(vt); }
+    info.append(act); b.append(info);
+    b.addEventListener("click", () => openModal(it, b));
+    return b;
   }
 
-  function renderChips() {
-    const chips = document.getElementById("course-chips");
-    chips.innerHTML = "";
-    TOPICS.forEach(t => {
-      const n = t === "All" ? COURSES.length : COURSES.filter(c => c.c === t).length;
-      if (!n) return;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip" + (t === topic ? " on" : "");
-      b.setAttribute("aria-pressed", t === topic ? "true" : "false");
-      b.textContent = t + " (" + n + ")";
-      b.addEventListener("click", () => { topic = t; renderChips(); renderCourses(); });
-      chips.appendChild(b);
-    });
+  function featuredCard(it) {
+    const b = el("button", "fcard"); b.type = "button";
+    b.setAttribute("aria-label", "View " + it.n + " certificate");
+    const info = el("div", "info");
+    info.append(el("div", "badge-line", "Featured credential"), el("div", "t", it.n), el("div", "full", it.full || ""), el("div", "meta", it.issuer + " · Certified " + it.year));
+    const act = el("div", "act", "View certificate "); act.className = "ccard-act"; act.style.cssText = "color:var(--accent);font-size:13.5px;font-weight:600;margin-top:10px;display:flex;align-items:center;gap:6px"; const ar = svgUse("i-arrow"); ar.style.cssText = "width:14px;height:14px"; act.append(ar); info.append(act);
+    const t = el("div", "thumb"); thumbs.push([t, it]);
+    b.append(info, t);
+    b.addEventListener("click", () => openModal(it, b));
+    return b;
   }
 
-  function renderAll() {
-    fill("pro-certs", PRO);
-    fill("spec-certs", SPEC);
-    renderCourses();
-  }
+  function layoutThumbs(list) { (list || thumbs).forEach(([f, it]) => placeThumb(f, it)); }
 
-  document.getElementById("course-search").addEventListener("input", e => { query = e.target.value; renderCourses(); });
-  document.getElementById("show-more").addEventListener("click", () => { showAll = true; renderCourses(); });
+  // ---- Static groups ----------------------------------------------------
+  FEATURED.forEach(it => $("featured").append(featuredCard(it)));
+  PRO_REST.forEach(it => $("pro").append(certCard(it)));
+  SPEC.forEach(it => $("spec").append(certCard(it)));
 
-  // Viewer
-  const viewer = document.getElementById("viewer");
-  let current = 0;
+  const stats = [[PRO.length, "certifications"], [SPEC.length, "certificates & specializations"], [COURSES.length, "courses"]];
+  stats.forEach(([n, l]) => { const s = el("div", "stat"); s.append(el("b", null, String(n)), document.createTextNode(l)); $("cert-summary").append(s); });
 
-  function showCert(i) {
-    current = (i + visible.length) % visible.length;
-    const it = visible[current];
-    const stage = document.getElementById("v-stage");
-    stage.innerHTML = "";
-    const maxW = Math.min(window.innerWidth - 140, 1100);
-    const maxH = window.innerHeight - 190;
-    const [bw, bh] = fit(it, Math.max(maxW, 200), Math.max(maxH, 150));
-    stage.appendChild(cropBox(it, bw, bh, true));
-    document.getElementById("v-name").textContent = it.n;
-    document.getElementById("v-issuer").textContent = it.label;
-    const v = document.getElementById("v-verify");
-    if (it.v) { v.href = it.v; v.style.display = ""; } else { v.style.display = "none"; }
-  }
-
-  function openViewer(it) {
-    showCert(Math.max(visible.indexOf(it), 0));
-    viewer.classList.add("open");
-    document.body.style.overflow = "hidden";
-    document.getElementById("v-close").focus();
-  }
-
-  function closeViewer() {
-    viewer.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  document.getElementById("v-close").addEventListener("click", closeViewer);
-  document.getElementById("v-prev").addEventListener("click", e => { e.stopPropagation(); showCert(current - 1); });
-  document.getElementById("v-next").addEventListener("click", e => { e.stopPropagation(); showCert(current + 1); });
-  viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
-  document.addEventListener("keydown", e => {
-    if (!viewer.classList.contains("open")) return;
-    if (e.key === "Escape") closeViewer();
-    if (e.key === "ArrowLeft") showCert(current - 1);
-    if (e.key === "ArrowRight") showCert(current + 1);
+  // ---- Courses dashboard ------------------------------------------------
+  const state = { q: "", cat: "", provider: "", all: false };
+  const providerCounts = {};
+  COURSES.forEach(c => providerCounts[c.provider] = (providerCounts[c.provider] || 0) + 1);
+  Object.keys(providerCounts).sort((a, b) => providerCounts[b] - providerCounts[a] || a.localeCompare(b)).forEach(p => {
+    const o = el("option", null, p + " (" + providerCounts[p] + ")"); o.value = p; $("provider").append(o);
   });
 
-  // Re-layout only when the width changes (phones fire resize while scrolling).
-  let resizeTimer, lastWidth = window.innerWidth;
+  function renderCats() {
+    const box = $("cats"); box.innerHTML = "";
+    [["", "All"]].concat(CATEGORIES.map(c => [c, c])).forEach(([val, label]) => {
+      const n = val ? COURSES.filter(c => c.c === val).length : COURSES.length;
+      if (!n) return;
+      const b = el("button", "chip" + (state.cat === val ? " on" : ""), label); b.type = "button";
+      b.setAttribute("aria-pressed", state.cat === val ? "true" : "false");
+      const sp = el("span", "n", String(n)); b.append(sp);
+      b.addEventListener("click", () => { state.cat = val; state.all = false; renderCats(); renderCourses(); });
+      box.append(b);
+    });
+  }
+
+  let visibleCourses = [];
+  function renderCourses() {
+    const q = state.q.trim().toLowerCase();
+    const words = q.split(/\s+/).filter(Boolean).map(w => new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
+    const matches = COURSES.filter(c => (!state.cat || c.c === state.cat) && (!state.provider || c.provider === state.provider) && words.every(re => re.test(c.n)));
+    const filtering = !!(q || state.cat || state.provider);
+    visibleCourses = (filtering || state.all) ? matches : matches.slice(0, INITIAL);
+    const box = $("courses"); box.innerHTML = "";
+    const newThumbs = [];
+    visibleCourses.forEach(it => { const start = thumbs.length; box.append(certCard(it)); newThumbs.push(...thumbs.splice(start)); });
+    courseThumbs = newThumbs;
+    layoutThumbs(courseThumbs);
+    $("count").innerHTML = "";
+    $("count").append(el("b", null, String(matches.length)), document.createTextNode(matches.length === COURSES.length ? " courses" : " of " + COURSES.length + " courses match"));
+    $("reset").style.visibility = filtering ? "visible" : "hidden";
+    $("empty").style.display = matches.length ? "none" : "block";
+    const more = $("more");
+    if (visibleCourses.length < matches.length) { more.style.display = ""; more.textContent = "Show all " + matches.length + " courses"; } else more.style.display = "none";
+  }
+  let courseThumbs = [];
+
+  $("q").addEventListener("input", e => { state.q = e.target.value; renderCourses(); });
+  $("provider").addEventListener("change", e => { state.provider = e.target.value; renderCourses(); });
+  $("reset").addEventListener("click", () => { state.q = ""; state.cat = ""; state.provider = ""; $("q").value = ""; $("provider").value = ""; renderCats(); renderCourses(); });
+  $("more").addEventListener("click", () => { state.all = true; renderCourses(); });
+
+  // ---- Modal ------------------------------------------------------------
+  const modal = $("modal");
+  let mList = [], mIndex = 0, opener = null, zoomed = false;
+
+  function listFor(it) {
+    if (it.g === "course") return visibleCourses;
+    if (it.g === "spec") return SPEC;
+    return PRO.filter(p => !p.textOnly);
+  }
+  function renderModal() {
+    const it = mList[mIndex];
+    $("m-title").textContent = it.full ? it.n + " — " + it.full : it.n;
+    $("m-sub").textContent = it.label;
+    const stage = $("m-stage"); stage.innerHTML = "";
+    stage.classList.toggle("zoomed", zoomed);
+    const pad = 44;
+    const availW = stage.clientWidth - pad, availH = stage.clientHeight - pad;
+    let [bw, bh] = fit(it, availW, availH);
+    if (zoomed) { bw = Math.round(bw * 2); bh = Math.round(bh * 2); }
+    stage.append(cropBox(it, bw, bh, true));
+    $("m-pos").textContent = (mIndex + 1) + " of " + mList.length;
+    const v = $("m-verify");
+    if (it.v) { v.href = it.v; v.style.display = ""; v.lastChild && (v.firstChild.textContent = it.v.includes("coursera") ? "Verify on Coursera " : "Verify certificate "); } else v.style.display = "none";
+    $("m-img").href = it.src;
+    $("m-zoom").setAttribute("aria-pressed", String(zoomed));
+    $("m-zoom").setAttribute("aria-label", zoomed ? "Zoom out" : "Zoom in");
+    const many = mList.length > 1;
+    $("m-prev").style.display = many ? "" : "none"; $("m-next").style.display = many ? "" : "none";
+  }
+  function openModal(it, from) {
+    opener = from; mList = listFor(it); mIndex = Math.max(0, mList.indexOf(it)); zoomed = false;
+    modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lock");
+    requestAnimationFrame(() => { renderModal(); $("m-close").focus(); });
+  }
+  function closeModal() {
+    modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lock");
+    if (opener) opener.focus();
+  }
+  function step(d) { mIndex = (mIndex + d + mList.length) % mList.length; zoomed = false; renderModal(); }
+
+  $("m-close").addEventListener("click", closeModal);
+  $("m-prev").addEventListener("click", () => step(-1));
+  $("m-next").addEventListener("click", () => step(1));
+  $("m-zoom").addEventListener("click", () => { zoomed = !zoomed; renderModal(); });
+  $("m-stage").addEventListener("dblclick", () => { zoomed = !zoomed; renderModal(); });
+  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "Tab") {   // keep focus inside the dialog
+      const f = [...modal.querySelectorAll("button, a[href]")].filter(x => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // ---- Nav, theme, reveal ----------------------------------------------
+  const menuBtn = $("menu-btn"), links = $("nav-links");
+  menuBtn.addEventListener("click", () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); menuBtn.setAttribute("aria-label", o ? "Close menu" : "Open menu"); });
+  links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+
+  $("theme-btn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  const navAnchors = [...links.querySelectorAll("a")];
+  const sections = navAnchors.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) navAnchors.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id)); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(s => spy.observe(s));
+    const rv = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(r => rv.observe(r));
+  } else document.querySelectorAll(".reveal").forEach(r => r.classList.add("in"));
+
+  // ---- Initial render & resize -----------------------------------------
+  renderCats();
+  renderCourses();
+  layoutThumbs(thumbs);
+  let lastW = window.innerWidth, rt;
   window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (window.innerWidth !== lastWidth) {
-        lastWidth = window.innerWidth;
-        renderAll();
-      }
-      if (viewer.classList.contains("open")) showCert(current);
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (window.innerWidth !== lastW) { lastW = window.innerWidth; layoutThumbs(thumbs); layoutThumbs(courseThumbs); }
+      if (modal.classList.contains("open")) renderModal();
     }, 150);
   });
-
-  renderChips();
-  renderAll();
 </script>
-
-
 </body>
 </html>
