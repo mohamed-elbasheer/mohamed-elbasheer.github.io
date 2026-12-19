@@ -103,6 +103,24 @@
   .viewer .prev { left: 18px; top: 50%; transform: translateY(-50%); }
   .viewer .next { right: 18px; top: 50%; transform: translateY(-50%); }
 
+  /* Course filters */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 18px; }
+  .toolbar input[type=search] {
+    flex: 1 1 260px; max-width: 360px; padding: 10px 14px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 15px;
+  }
+  .toolbar input[type=search]:focus { outline: none; border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.on { background: var(--accent); color: #052e2b; border-color: var(--accent); font-weight: 600; }
+  .count { color: var(--muted); font-size: 14px; margin-left: auto; }
+  .more { text-align: center; margin-top: 22px; }
+  .more .btn { cursor: pointer; font: inherit; font-weight: 600; background: transparent; }
+
   .contact { text-align: center; }
   .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
   footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; text-align: center; }
@@ -189,18 +207,30 @@
 <section id="certs">
   <div class="wrap">
     <h2><span>04.</span> Certifications</h2>
-    <p class="note">Click any certificate to view it full size.</p>
+    <p class="note" id="cert-summary">Click any certificate to view it full size.</p>
+
+    <h3 class="sub">Professional certifications</h3>
     <div class="cert-grid" id="pro-certs"></div>
     <div class="badges">
       <span class="badge">Cisco CCNP Switch</span>
       <span class="badge">Registered with the Saudi Council of Engineers</span>
     </div>
 
-    <h3 class="sub">Professional certificates &amp; courses</h3>
+    <h3 class="sub">Professional certificates &amp; specializations</h3>
     <p class="note">Each one links to its official verification page.</p>
+    <div class="cert-grid" id="spec-certs"></div>
+
+    <h3 class="sub">Courses</h3>
+    <div class="toolbar">
+      <input type="search" id="course-search" placeholder="Search courses or providers…" aria-label="Search courses">
+      <div class="chips" id="course-chips" role="group" aria-label="Filter courses by topic"></div>
+      <div class="count" id="course-count"></div>
+    </div>
     <div class="cert-grid small" id="course-certs"></div>
+    <div class="more"><button type="button" class="btn ghost" id="show-more"></button></div>
   </div>
 </section>
+
 
 <section id="contact" class="contact">
   <div class="wrap">
@@ -227,46 +257,57 @@
 </div>
 
 <script>
-  // Each image is a capture of the certificate; "crop" is where the certificate sits inside it [x, y, w, h].
-  const SHOT = { w: 1495, h: 774 };
-  const STD = [247, 0, 1001, 774];
+  // g: pro | spec | course. Local images (f) are captures of the certificate; Coursera ones (k) come from Coursera's verification pages.
+  // crop is where the certificate sits inside the image: [x, y, w, h].
+  const ITEMS = [{"g":"pro","n":"CISSP","i":"ISC2 · Certified Information Systems Security Professional · 2026","f":"cissp.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"PMP","i":"PMI · Project Management Professional · 2026","f":"pmp.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"ISC2 CC","i":"ISC2 · Certified in Cybersecurity · 2024","f":"isc2-cc.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"CompTIA Security+ ce","i":"CompTIA · earned 2023","f":"security-plus.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"ITIL 4 Foundation","i":"PeopleCert / AXELOS · IT Service Management · 2022","f":"itil-4.jpg","crop":[474,0.5,547,773]},{"g":"pro","n":"Splunk Core Certified Power User","i":"Splunk · 2023","f":"splunk-power-user.jpg","crop":[247,0,1001,774]},{"g":"pro","n":"Fortinet Certified Fundamentals in Cybersecurity","i":"Fortinet Training Institute · earned 2024","f":"fortinet-fcf.jpg","crop":[235.5,25,1024,724]},{"g":"spec","n":"Google Cybersecurity","i":"Google · Professional Certificate","d":"2023-09-23","f":"google-cybersecurity.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/professional-cert/8ML8HWUCGW3J","c":"Security & GRC"},{"g":"spec","n":"Google IT Support","i":"Google · Professional Certificate","d":"2023-07-09","f":"google-it-support.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/professional-cert/AG6JGXKM3FMW","c":"IT & Systems"},{"g":"spec","n":"Splunk Search Expert","i":"Splunk · Specialization","d":"2023-10-04","f":"splunk-search-expert.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/specialization/VRQ7N8D2622H","c":"Security & GRC"},{"g":"course","n":"Managing Cybersecurity Incidents and Disasters","i":"Kennesaw State University","d":"2024-12-17","f":"ksu-incidents-disasters.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/BO7G83TSLXLC","c":"Security & GRC"},{"g":"course","n":"Enterprise and Infrastructure Security","i":"New York University","d":"2024-04-03","f":"nyu-enterprise-infrastructure-security.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/4FFUSDB82TJW","c":"Security & GRC"},{"g":"course","n":"Palo Alto Networks Cybersecurity Foundation","i":"Palo Alto Networks","d":"2024-07-03","f":"paloalto-cybersecurity-foundation.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/NVPA24L3B8JR","c":"Security & GRC"},{"g":"course","n":"Introducing Security: Aligning Asset and Risk Management","i":"ISC2","d":"2024-02-20","f":"isc2-asset-risk-management.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/SWCF9MADBBZM","c":"Security & GRC"},{"g":"course","n":"Windows Server Management and Security","i":"University of Colorado","d":"2024-05-05","f":"windows-server-security.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/PYUUHPU96PLQ","c":"IT & Systems"},{"g":"course","n":"Wireshark for Basic Network Security Analysis","i":"Coursera Project Network","d":"2024-04-21","f":"wireshark.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/4HPLJ26X2WLB","c":"Security & GRC"},{"g":"course","n":"Introduction to Project Management","i":"IBM","d":"2024-06-19","f":"ibm-project-management.jpg","crop":[247,0,1001,774],"v":"https://coursera.org/verify/QXP8SCZSED35","c":"Project Management"},{"g":"course","n":"Windows Server 2019 Administration","i":"Udemy","d":"2023-08-30","f":"udemy-windows-server-2019.jpg","crop":[235.5,6.5,1024,761],"v":"https://ude.my/UC-45ba45e6-3261-4a15-b8f3-fe5435d99c0f","c":"IT & Systems"},{"g":"course","n":"Technical Support Fundamentals","i":"Google","d":"2020-12-13","k":"KD54PFDHAVB6","c":"IT & Systems"},{"g":"course","n":"Introduction to Microsoft Azure Cloud Services","i":"Microsoft","d":"2022-05-16","k":"P2H98DGZPYTC","c":"Cloud & Identity"},{"g":"course","n":"The Bits and Bytes of Computer Networking","i":"Google","d":"2023-02-27","k":"AWUVZVDGT8L9","c":"IT & Systems"},{"g":"course","n":"Learning How to Learn: Powerful mental tools to help you master tough subjects","i":"Deep Teaching Solutions","d":"2023-02-25","k":"K8QGZ4ZTN5ZH","c":"Productivity & Other"},{"g":"course","n":"Introduction to Python for Cybersecurity","i":"Infosec","d":"2023-02-28","k":"U4FFJB5E5H8Q","c":"Security & GRC"},{"g":"course","n":"Operating Systems and You: Becoming a Power User","i":"Google","d":"2023-06-04","k":"X7BUDZV2JW7S","c":"IT & Systems"},{"g":"course","n":"IT Security: Defense against the digital dark arts","i":"Google","d":"2023-07-09","k":"PE32RERSD5P4","c":"Security & GRC"},{"g":"course","n":"System Administration and IT Infrastructure Services","i":"Google","d":"2023-06-13","k":"T4YSVH8FSWL5","c":"IT & Systems"},{"g":"course","n":"Play It Safe: Manage Security Risks","i":"Google","d":"2023-08-18","k":"S7Z4RXNGEH6P","c":"Security & GRC"},{"g":"course","n":"Foundations of Cybersecurity","i":"Google","d":"2023-07-09","k":"XP4J37ETC4DA","c":"Security & GRC"},{"g":"course","n":"Connect and Protect: Networks and Network Security","i":"Google","d":"2023-08-23","k":"NPYZA8K3HM24","c":"Security & GRC"},{"g":"course","n":"Chronicle SIEM: Outcomes & Functions","i":"Google Cloud · Project","d":"2023-08-25","k":"9KWMPWE2GKWM","c":"Security & GRC"},{"g":"course","n":"Assets, Threats, and Vulnerabilities","i":"Google","d":"2023-08-29","k":"68ZC66V5QF87","c":"Security & GRC"},{"g":"course","n":"Sound the Alarm: Detection and Response","i":"Google","d":"2023-09-06","k":"YCKEGUGLNSEL","c":"Security & GRC"},{"g":"course","n":"Tools of the Trade: Linux and SQL","i":"Google","d":"2023-09-09","k":"TZPAZ9CQHZ6S","c":"Security & GRC"},{"g":"course","n":"Automate Cybersecurity Tasks with Python","i":"Google","d":"2023-09-16","k":"B9J57W49GUGS","c":"Security & GRC"},{"g":"course","n":"Put It to Work: Prepare for Cybersecurity Jobs","i":"Google","d":"2023-09-23","k":"6M3J48VWTSM7","c":"Security & GRC"},{"g":"course","n":"Splunk Search Expert 101","i":"Splunk","d":"2023-09-27","k":"TGUKLPFQA47N","c":"Security & GRC"},{"g":"course","n":"Splunk Search Expert 103","i":"Splunk","d":"2023-10-04","k":"YGNJVZDGKWNQ","c":"Security & GRC"},{"g":"course","n":"Splunk Search Expert 102","i":"Splunk","d":"2023-09-30","k":"G42J6AZWRJ2G","c":"Security & GRC"},{"g":"course","n":"A General Approach to Risk Management","i":"Kennesaw State University","d":"2024-02-27","k":"WCGKD3DBY6PK","c":"Security & GRC"},{"g":"course","n":"Cybersecurity Foundations for Risk Management","i":"Kennesaw State University","d":"2024-02-21","k":"XA6NPR8JYZ94","c":"Security & GRC"},{"g":"course","n":"Dominant Risk Management Standards and Frameworks","i":"Kennesaw State University","d":"2024-04-02","k":"P2YUMF4ED32L","c":"Security & GRC"},{"g":"course","n":"Foundations of Project Management","i":"Google","d":"2024-04-02","k":"4NZVQ8FP3AKS","c":"Project Management"},{"g":"course","n":"Write Professional Emails in English","i":"Georgia Institute of Technology","d":"2024-04-03","k":"V2MY5P47ZQV7","c":"Productivity & Other"},{"g":"course","n":"Security Principles","i":"ISC2","d":"2024-04-03","k":"7RJDN5KCSNR6","c":"Security & GRC"},{"g":"course","n":"NIST CSF","i":"Infosec","d":"2024-04-03","k":"HD5MLFQLA4H2","c":"Security & GRC"},{"g":"course","n":"Linux Server Management and Security","i":"University of Colorado","d":"2024-04-19","k":"EHZ7RETTM9PT","c":"IT & Systems"},{"g":"course","n":"Implementing a Risk Management Framework","i":"Kennesaw State University","d":"2024-04-21","k":"29JMLJTDW2AV","c":"Security & GRC"},{"g":"course","n":"Securing Linux Systems","i":"LearnQuest","d":"2024-04-21","k":"TESP6EDPB63E","c":"Security & GRC"},{"g":"course","n":"NIST DoD RMF","i":"Infosec","d":"2024-04-26","k":"XUYW8T7K4KKP","c":"Security & GRC"},{"g":"course","n":"Introduction to Google Workspace Administration","i":"Google Cloud","d":"2024-04-27","k":"MQVJRQX5YAA2","c":"Cloud & Identity"},{"g":"course","n":"Technical Deep Dive with Incident Response Tools","i":"Infosec","d":"2024-05-29","k":"VNMQMRN6N4W4","c":"Security & GRC"},{"g":"course","n":"NIST 800-171","i":"Infosec","d":"2024-05-09","k":"TTEREE4QZFFP","c":"Security & GRC"},{"g":"course","n":"The Foundations of Cybersecurity","i":"Kennesaw State University","d":"2024-06-10","k":"3BT9TLVN4RJB","c":"Security & GRC"},{"g":"course","n":"Cameras, Exposure, and Photography","i":"Michigan State University","d":"2024-06-13","k":"JZGEAV3PLC2T","c":"Productivity & Other"},{"g":"course","n":"Fundamentals of Graphic Design","i":"California Institute of the Arts","d":"2024-06-12","k":"ZA2D4PE37L54","c":"Productivity & Other"},{"g":"course","n":"Google Workspace Data Governance","i":"Google Cloud","d":"2024-06-21","k":"X4SSARGZJ3E2","c":"Cloud & Identity"},{"g":"course","n":"Project Initiation: Starting a Successful Project","i":"Google","d":"2024-06-15","k":"AU7ZE2LMCKZH","c":"Project Management"},{"g":"course","n":"Windows Registry Forensics","i":"Infosec","d":"2024-07-07","k":"3MXYTRDMZLKP","c":"Security & GRC"},{"g":"course","n":"Planning, Auditing and Maintaining Enterprise Systems","i":"University of Colorado","d":"2024-06-23","k":"ZBCNDLJTVULE","c":"IT & Systems"},{"g":"course","n":"Introduction to Computers and Operating Systems and Security","i":"Microsoft","d":"2024-07-09","k":"8E2ET6D98TRG","c":"IT & Systems"},{"g":"course","n":"Introduction to Cybersecurity for Business","i":"University of Colorado","d":"2024-07-11","k":"MLDEGWJXVZ4H","c":"Security & GRC"},{"g":"course","n":"Real-Time Cyber Threat Detection and Mitigation","i":"New York University","d":"2024-07-31","k":"PCQLJP2HDY8Z","c":"Security & GRC"},{"g":"course","n":"Execution, Persistence, Privilege Escalation and Evasion","i":"Infosec","d":"2024-08-06","k":"XGWGQWKNALN7","c":"Security & GRC"},{"g":"course","n":"Foundations of User Experience (UX) Design","i":"Google","d":"2024-08-11","k":"ZJD9RDBCGR1E","c":"Productivity & Other"},{"g":"course","n":"Secure Access with Azure Active Directory","i":"Microsoft","d":"2024-08-04","k":"4D4CGDVZJBL6","c":"Cloud & Identity"},{"g":"course","n":"Crash Course on Python","i":"Google","d":"2024-08-25","k":"KJ7LKXJ7N256","c":"IT & Systems"},{"g":"course","n":"Using Python to Interact with the Operating System","i":"Google","d":"2024-08-12","k":"FWGO6YOJEE6F","c":"IT & Systems"},{"g":"course","n":"Microsoft Azure Management Tools and Security Solutions","i":"Microsoft","d":"2025-03-29","k":"VBEORII0ESP1","c":"Cloud & Identity"},{"g":"course","n":"Introduction to Cloud Computing","i":"IBM","d":"2025-05-13","k":"ZI2K5MVFDF4M","c":"Cloud & Identity"},{"g":"course","n":"Cybersecurity Case Studies and Capstone Project","i":"IBM","d":"2025-04-08","k":"6Q5PF27MOESM","c":"Security & GRC"},{"g":"course","n":"Health Information Technology Fundamentals","i":"Johns Hopkins University","d":"2025-06-26","k":"EPJLADBN3EDO","c":"Healthcare IT"},{"g":"course","n":"The Critical Role of IT Support Staff in Healthcare","i":"Johns Hopkins University","d":"2025-06-05","k":"039F13CKS3UI","c":"Healthcare IT"},{"g":"course","n":"Operations and Patient Safety for Healthcare IT Staff","i":"Johns Hopkins University","d":"2025-07-14","k":"AMX9ERXDO65A","c":"Healthcare IT"},{"g":"course","n":"Healthcare Data Security, Privacy, and Compliance","i":"Johns Hopkins University","d":"2025-07-23","k":"Y4THY2Z3XNWX","c":"Healthcare IT"},{"g":"course","n":"Gmail","i":"Google Cloud","d":"2025-10-28","k":"2ZR6207HN6L8","c":"Productivity & Other"},{"g":"course","n":"Google Calendar","i":"Google Cloud","d":"2025-11-06","k":"N4J1NQILTUQQ","c":"Productivity & Other"},{"g":"course","n":"Google Meet","i":"Google Cloud","d":"2025-11-18","k":"TME4FEEAA0TN","c":"Productivity & Other"},{"g":"course","n":"Google Drive","i":"Google Cloud","d":"2025-11-12","k":"VGGPKV7S70NC","c":"Productivity & Other"},{"g":"course","n":"Google Sheets","i":"Google Cloud","d":"2025-12-09","k":"6NGEPIITGW91","c":"Productivity & Other"},{"g":"course","n":"Google Docs","i":"Google Cloud","d":"2025-11-30","k":"TCDTSD9UNCCD","c":"Productivity & Other"},{"g":"course","n":"Google Slides","i":"Google Cloud","d":"2025-12-17","k":"BVGDPZZ16LGT","c":"Productivity & Other"},{"g":"course","n":"Google Chat","i":"Google Cloud","d":"2025-12-21","k":"0CQ7I1B9OZN9","c":"Productivity & Other"},{"g":"course","n":"Google Sheets - Advanced Topics","i":"Google Cloud","d":"2025-12-28","k":"X17599ID2TCK","c":"Productivity & Other"},{"g":"course","n":"Getting Started with Microsoft Entra","i":"Whizlabs","d":"2026-02-05","k":"TNPOPKJADBNC","c":"Cloud & Identity"},{"g":"course","n":"Governance and Risk Management Concepts","i":"Packt","d":"2026-03-17","k":"HDOPHJ9JWU2X","c":"Security & GRC"},{"g":"course","n":"Introduction to Cybersecurity Essentials","i":"IBM","d":"2026-03-25","k":"ED4SIC2JF39W","c":"Security & GRC"},{"g":"course","n":"Incident Response and Digital Forensics","i":"IBM","d":"2026-03-29","k":"TS1WS3K7FPJ8","c":"Security & GRC"},{"g":"course","n":"Network Security","i":"Cisco","d":"2026-03-26","k":"UAA66J702R85","c":"Security & GRC"},{"g":"course","n":"IT Risk Assessment Practices","i":"Packt","d":"2026-03-31","k":"77EMP1RERCLC","c":"Security & GRC"},{"g":"course","n":"Information Technology and Security Principles","i":"Packt","d":"2026-04-12","k":"M7TWKSI9PLMY","c":"Security & GRC"},{"g":"course","n":"Risk Response and Reporting Effectively","i":"Packt","d":"2026-04-02","k":"E2BDW45MWK9J","c":"Security & GRC"},{"g":"course","n":"Identity Protection and Governance","i":"Microsoft","d":"2026-09-12","k":"PSDMFEVK8XBQ","c":"Cloud & Identity"},{"g":"spec","n":"Cybersecurity Risk Management Frameworks","i":"Kennesaw State University · Specialization","d":"2024-04-21","k":"X5PDFUPPDZSF","s":1,"c":"Security & GRC"},{"g":"spec","n":"Healthcare IT Support","i":"Johns Hopkins University · Specialization","d":"2025-07-23","k":"P6O1W7159XED","s":1,"c":"Healthcare IT"},{"g":"spec","n":"Cybersecurity Risk Management Framework (NIST)","i":"Infosec · Specialization","d":"2024-05-09","k":"6UWKG7BE7ZPC","s":1,"c":"Security & GRC"},{"g":"spec","n":"Getting Started with Google Workspace","i":"Google Cloud · Specialization","d":"2025-12-28","k":"QBWM8MUGPM9N","s":1,"c":"Productivity & Other"},{"g":"spec","n":"CRISC: Certified in Risk and Information Systems Control (course series)","i":"Packt · Specialization","d":"2026-04-12","k":"7FLBBY1679H1","s":1,"c":"Security & GRC"}];
 
-  const CERTS = [
-    { group: "pro", file: "cissp.jpg", name: "CISSP", issuer: "ISC2 · Certified Information Systems Security Professional · 2026", crop: STD },
-    { group: "pro", file: "pmp.jpg", name: "PMP", issuer: "PMI · Project Management Professional · 2026", crop: STD },
-    { group: "pro", file: "isc2-cc.jpg", name: "ISC2 CC", issuer: "ISC2 · Certified in Cybersecurity · 2024", crop: STD },
-    { group: "pro", file: "security-plus.jpg", name: "CompTIA Security+ ce", issuer: "CompTIA · earned 2023", crop: STD },
-    { group: "pro", file: "itil-4.jpg", name: "ITIL 4 Foundation", issuer: "PeopleCert / AXELOS · IT Service Management · 2022", crop: [474, 0.5, 547, 773] },
-    { group: "pro", file: "splunk-power-user.jpg", name: "Splunk Core Certified Power User", issuer: "Splunk · 2023", crop: STD },
-    { group: "pro", file: "fortinet-fcf.jpg", name: "Fortinet Certified Fundamentals in Cybersecurity", issuer: "Fortinet Training Institute · earned 2024", crop: [235.5, 25, 1024, 724] },
+  const LOCAL_SHOT = [1495, 774];
+  const COURSERA_SHOT = [1772, 928];
+  const COURSERA_COURSE_CROP = [286, 0, 1198, 927];
+  const COURSERA_SPEC_CROP = [322, 0, 1144, 903];
+  const INITIAL_COURSES = 20;
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    { group: "course", file: "google-cybersecurity.jpg", name: "Google Cybersecurity", issuer: "Google · Professional Certificate · 2023", crop: STD, verify: "https://coursera.org/verify/professional-cert/8ML8HWUCGW3J" },
-    { group: "course", file: "google-it-support.jpg", name: "Google IT Support", issuer: "Google · Professional Certificate · 2023", crop: STD, verify: "https://coursera.org/verify/professional-cert/AG6JGXKM3FMW" },
-    { group: "course", file: "splunk-search-expert.jpg", name: "Splunk Search Expert", issuer: "Splunk · Specialization · 2023", crop: STD, verify: "https://coursera.org/verify/specialization/VRQ7N8D2622H" },
-    { group: "course", file: "ksu-incidents-disasters.jpg", name: "Managing Cybersecurity Incidents and Disasters", issuer: "Kennesaw State University · 2024", crop: STD, verify: "https://coursera.org/verify/BO7G83TSLXLC" },
-    { group: "course", file: "nyu-enterprise-infrastructure-security.jpg", name: "Enterprise and Infrastructure Security", issuer: "NYU Tandon School of Engineering · 2024", crop: STD, verify: "https://coursera.org/verify/4FFUSDB82TJW" },
-    { group: "course", file: "paloalto-cybersecurity-foundation.jpg", name: "Palo Alto Networks Cybersecurity Foundation", issuer: "Palo Alto Networks · 2024", crop: STD, verify: "https://coursera.org/verify/NVPA24L3B8JR" },
-    { group: "course", file: "isc2-asset-risk-management.jpg", name: "Introducing Security: Aligning Asset and Risk Management", issuer: "ISC2 · 2024", crop: STD, verify: "https://coursera.org/verify/SWCF9MADBBZM" },
-    { group: "course", file: "windows-server-security.jpg", name: "Windows Server Management and Security", issuer: "University of Colorado · 2024", crop: STD, verify: "https://coursera.org/verify/PYUUHPU96PLQ" },
-    { group: "course", file: "wireshark.jpg", name: "Wireshark for Basic Network Security Analysis", issuer: "Coursera Project Network · 2024", crop: STD, verify: "https://coursera.org/verify/4HPLJ26X2WLB" },
-    { group: "course", file: "ibm-project-management.jpg", name: "Introduction to Project Management", issuer: "IBM · 2024", crop: STD, verify: "https://coursera.org/verify/QXP8SCZSED35" },
-    { group: "course", file: "udemy-windows-server-2019.jpg", name: "Windows Server 2019 Administration", issuer: "Udemy · 2023", crop: [235.5, 6.5, 1024, 761], verify: "https://ude.my/UC-45ba45e6-3261-4a15-b8f3-fe5435d99c0f" }
-  ];
+  ITEMS.forEach(it => {
+    if (it.k) {
+      it.src = "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~" + it.k + "/CERTIFICATE_LANDING_PAGE~" + it.k + ".jpeg";
+      it.shot = COURSERA_SHOT;
+      it.crop = it.s ? COURSERA_SPEC_CROP : COURSERA_COURSE_CROP;
+      it.v = "https://coursera.org/verify/" + (it.s ? "specialization/" : "") + it.k;
+    } else {
+      it.src = "certs/" + it.f;
+      it.shot = LOCAL_SHOT;
+    }
+    it.label = it.d ? it.i + " · " + MONTHS[+it.d.slice(5, 7) - 1] + " " + it.d.slice(0, 4) : it.i;
+  });
 
-  // Builds a box of the given width/height showing only the certificate part of the capture.
-  function cropBox(cert, boxW, boxH) {
-    const [x, y, w, h] = cert.crop;
+  const byDateDesc = (a, b) => (b.d || "").localeCompare(a.d || "");
+  const PRO = ITEMS.filter(i => i.g === "pro");
+  const SPEC = ITEMS.filter(i => i.g === "spec").sort(byDateDesc);
+  const COURSES = ITEMS.filter(i => i.g === "course").sort(byDateDesc);
+  const TOPICS = ["All", "Security & GRC", "Cloud & Identity", "IT & Systems", "Healthcare IT", "Project Management", "Productivity & Other"];
+
+  let topic = "All", query = "", showAll = false;
+  let visible = [];   // the certificates currently on the page, in order (for the viewer's arrows)
+
+  document.getElementById("cert-summary").textContent =
+    PRO.length + " certifications · " + SPEC.length + " professional certificates & specializations · " + COURSES.length + " courses. Click any certificate to view it full size.";
+
+  // A box of the given size showing only the certificate part of the image.
+  function cropBox(it, boxW, boxH, eager) {
+    const [x, y, w] = it.crop;
     const box = document.createElement("div");
     box.className = "crop";
     box.style.width = boxW + "px";
     box.style.height = boxH + "px";
     const img = document.createElement("img");
-    img.src = "certs/" + cert.file;
-    img.alt = cert.name + " certificate";
-    img.loading = "lazy";
+    img.src = it.src;
+    img.alt = it.n + " certificate";
+    img.loading = eager ? "eager" : "lazy";
+    img.decoding = "async";
     const scale = boxW / w;
-    img.style.width = (SHOT.w * scale) + "px";
-    img.style.height = (SHOT.h * scale) + "px";
+    img.style.width = (it.shot[0] * scale) + "px";
+    img.style.height = (it.shot[1] * scale) + "px";
     img.style.left = (-x * scale) + "px";
     img.style.top = (-y * scale) + "px";
     box.appendChild(img);
@@ -274,59 +315,110 @@
   }
 
   // Largest size of the certificate that fits inside maxW x maxH.
-  function fit(cert, maxW, maxH) {
-    const r = cert.crop[2] / cert.crop[3];
+  function fit(it, maxW, maxH) {
+    const r = it.crop[2] / it.crop[3];
     let w = maxW, h = maxW / r;
     if (h > maxH) { h = maxH; w = maxH * r; }
     return [Math.floor(w), Math.floor(h)];
   }
 
-  function renderCards() {
-    document.querySelectorAll(".cert").forEach(el => el.remove());
-    CERTS.forEach((c, i) => {
-      const btn = document.createElement("button");
-      btn.className = "cert";
-      btn.type = "button";
-      btn.setAttribute("aria-label", "View " + c.name + " certificate");
-      const frame = document.createElement("div");
-      frame.className = "frame";
-      btn.appendChild(frame);
-      const info = document.createElement("div");
-      info.className = "info";
-      info.innerHTML = '<div class="name"></div><div class="issuer"></div><div class="view">View certificate →</div>';
-      info.querySelector(".name").textContent = c.name;
-      info.querySelector(".issuer").textContent = c.issuer;
-      btn.appendChild(info);
-      btn.addEventListener("click", () => openViewer(i));
-      document.getElementById(c.group === "pro" ? "pro-certs" : "course-certs").appendChild(btn);
-      const fw = frame.clientWidth - 24, fh = frame.clientHeight - 24;
-      const [bw, bh] = fit(c, fw, fh);
-      frame.appendChild(cropBox(c, bw, bh));
+  function card(it) {
+    const btn = document.createElement("button");
+    btn.className = "cert";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "View " + it.n + " certificate");
+    const frame = document.createElement("div");
+    frame.className = "frame";
+    btn.appendChild(frame);
+    const info = document.createElement("div");
+    info.className = "info";
+    info.innerHTML = '<div class="name"></div><div class="issuer"></div><div class="view">View certificate →</div>';
+    info.querySelector(".name").textContent = it.n;
+    info.querySelector(".issuer").textContent = it.label;
+    btn.appendChild(info);
+    btn.addEventListener("click", () => openViewer(it));
+    return { btn, frame };
+  }
+
+  function fill(containerId, list) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = "";
+    const made = list.map(it => { const c = card(it); box.appendChild(c.btn); return [it, c.frame]; });
+    made.forEach(([it, frame]) => {
+      const [bw, bh] = fit(it, frame.clientWidth - 24, frame.clientHeight - 24);
+      frame.appendChild(cropBox(it, bw, bh));
     });
   }
 
+  function matchingCourses() {
+    const q = query.trim().toLowerCase();
+    return COURSES.filter(c => (topic === "All" || c.c === topic) &&
+      (!q || (c.n + " " + c.i).toLowerCase().includes(q)));
+  }
+
+  function renderCourses() {
+    const all = matchingCourses();
+    const filtering = topic !== "All" || query.trim() !== "";
+    const shown = (filtering || showAll) ? all : all.slice(0, INITIAL_COURSES);
+    fill("course-certs", shown);
+    document.getElementById("course-count").textContent =
+      all.length === COURSES.length ? COURSES.length + " courses" : all.length + " of " + COURSES.length + " courses";
+    const more = document.getElementById("show-more");
+    if (shown.length < all.length) {
+      more.style.display = "";
+      more.textContent = "Show all " + all.length + " courses";
+    } else {
+      more.style.display = "none";
+    }
+    visible = PRO.concat(SPEC, shown);
+  }
+
+  function renderChips() {
+    const chips = document.getElementById("course-chips");
+    chips.innerHTML = "";
+    TOPICS.forEach(t => {
+      const n = t === "All" ? COURSES.length : COURSES.filter(c => c.c === t).length;
+      if (!n) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (t === topic ? " on" : "");
+      b.setAttribute("aria-pressed", t === topic ? "true" : "false");
+      b.textContent = t + " (" + n + ")";
+      b.addEventListener("click", () => { topic = t; renderChips(); renderCourses(); });
+      chips.appendChild(b);
+    });
+  }
+
+  function renderAll() {
+    fill("pro-certs", PRO);
+    fill("spec-certs", SPEC);
+    renderCourses();
+  }
+
+  document.getElementById("course-search").addEventListener("input", e => { query = e.target.value; renderCourses(); });
+  document.getElementById("show-more").addEventListener("click", () => { showAll = true; renderCourses(); });
+
+  // Viewer
   const viewer = document.getElementById("viewer");
   let current = 0;
 
   function showCert(i) {
-    current = (i + CERTS.length) % CERTS.length;
-    const c = CERTS[current];
+    current = (i + visible.length) % visible.length;
+    const it = visible[current];
     const stage = document.getElementById("v-stage");
     stage.innerHTML = "";
     const maxW = Math.min(window.innerWidth - 140, 1100);
     const maxH = window.innerHeight - 190;
-    const [bw, bh] = fit(c, Math.max(maxW, 200), Math.max(maxH, 150));
-    const box = cropBox(c, bw, bh);
-    box.querySelector("img").loading = "eager";
-    stage.appendChild(box);
-    document.getElementById("v-name").textContent = c.name;
-    document.getElementById("v-issuer").textContent = c.issuer;
+    const [bw, bh] = fit(it, Math.max(maxW, 200), Math.max(maxH, 150));
+    stage.appendChild(cropBox(it, bw, bh, true));
+    document.getElementById("v-name").textContent = it.n;
+    document.getElementById("v-issuer").textContent = it.label;
     const v = document.getElementById("v-verify");
-    if (c.verify) { v.href = c.verify; v.style.display = ""; } else { v.style.display = "none"; }
+    if (it.v) { v.href = it.v; v.style.display = ""; } else { v.style.display = "none"; }
   }
 
-  function openViewer(i) {
-    showCert(i);
+  function openViewer(it) {
+    showCert(Math.max(visible.indexOf(it), 0));
     viewer.classList.add("open");
     document.body.style.overflow = "hidden";
     document.getElementById("v-close").focus();
@@ -355,14 +447,16 @@
     resizeTimer = setTimeout(() => {
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth;
-        renderCards();
+        renderAll();
       }
       if (viewer.classList.contains("open")) showCert(current);
     }, 150);
   });
 
-  renderCards();
+  renderChips();
+  renderAll();
 </script>
+
 
 </body>
 </html>
